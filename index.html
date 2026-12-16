@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClickNexa</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f7f4;color:#202536;font-family:Arial,sans-serif;padding-bottom:78px}
+header{background:white;padding:17px 20px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px #00000008}
+.logo{font-size:25px;font-weight:800;color:#202536}
+.logo span{color:#c69c3c}
+.pill{background:#fff8df;border:1px solid #e8d9a9;border-radius:20px;padding:9px 12px;font-size:12px;color:#78652d}
+main{padding:18px}
+.balance{background:linear-gradient(120deg,#292719,#62502b);border-radius:23px;padding:22px;color:white;box-shadow:0 8px 20px #8b754022}
+.muted{font-size:12px;color:#d9cfac}
+.amount{font-size:35px;color:#f5d77c;font-weight:800;margin:12px 0 5px}
+.quick{display:flex;justify-content:space-between;border-top:1px solid #ffffff30;margin-top:20px;padding-top:16px;font-size:12px;color:#f0e1b5}
+h3{font-size:18px;margin:24px 0 12px}
+.panel{background:white;border:1px solid #eee8d7;border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 5px 18px #00000008}
+.ad{background:linear-gradient(120deg,#fff,#f1f2f5);border:1px solid #d8c58a;border-radius:17px;padding:17px;display:flex;align-items:center;gap:13px}
+.play{height:55px;width:55px;flex-shrink:0;border-radius:50%;background:#20243a;color:#f5d77c;display:grid;place-items:center;font-size:23px}
+button{border:0;border-radius:10px;background:#d7b65f;color:#292719;padding:12px 15px;font-weight:bold;cursor:pointer}
+.ad button{margin-left:auto}
+.sub{font-size:12px;color:#858585;margin-top:7px;line-height:1.5}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.stat{background:#f8f7f2;border:1px solid #eee9dc;border-radius:15px;padding:15px}
+.stat b{display:block;font-size:23px;margin-top:8px}
+.stat small{color:#858585}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e8e2d4;display:grid;grid-template-columns:repeat(4,1fr);padding:10px 4px max(10px,env(safe-area-inset-bottom));z-index:5}
+nav button{background:white;color:#888;border-radius:10px;padding:8px 2px;font-size:12px}
+nav button.active{background:#fff8e3;color:#96752d}
+nav span{display:block;font-size:21px;margin-bottom:4px}
+.section{display:none}
+.section.active{display:block}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <div class="logo">✦ Click<span>Nexa</span></div>
+  <div class="sub">EARN SMARTLY</div>
+ </div>
+ <div class="pill">Customer Support</div>
+</header>
+
+<main>
+ <div class="balance">
+  <div class="muted">TOTAL BALANCE</div>
+  <div class="amount">PKR 0.00</div>
+  <div class="muted">Available balance</div>
+  <div class="quick"><span>◉ Watch Ads</span><span>✓ Tasks</span><span>♧ Invite</span></div>
+ </div>
+
+ <section id="ads" class="section active">
+  <h3>Watch Ads & Earn</h3>
+  <div class="panel">
+   <div class="ad">
+    <div class="play">▶</div>
+    <div><b>Watch Advertisement</b><div class="sub">Complete a video ad to earn rewards</div></div>
+   </div>
+   <div class="sub" style="margin-top:18px">ⓘ Ads will be available after launch.</div>
+   <div class="stats">
+    <div class="stat"><small>TOTAL WATCHED</small><b>0 Ads</b></div>
+    <div class="stat"><small>TOTAL EARNED</small><b>PKR 0</b></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="tasks" class="section">
+  <h3>Complete Tasks</h3>
+  <div class="panel"><b>📲 Signup Tasks</b><p class="sub">Registration offers will appear here after launch.</p></div>
+  <div class="panel"><b>⬇ Download Tasks</b><p class="sub">Verified app offers will appear here after launch.</p></div>
+ </section>
+
+ <section id="invite" class="section">
+  <h3>Invite Friends</h3>
+  <div class="panel"><b>Grow with ClickNexa</b><p class="sub">Your personal referral link will appear here after setup.</p></div>
+ </section>
+
+ <section id="withdraw" class="section">
+  <h3>Withdraw Earnings</h3>
+  <div class="panel"><b>JazzCash / Easypaisa</b><p class="sub">Withdrawal requests will be enabled after payment setup and verification.</p></div>
+ </section>
+</main>
+
+<nav>
+ <button class="active" onclick="showTab('ads',this)"><span>▶</span>Ads</button>
+ <button onclick="showTab('tasks',this)"><span>☑</span>Tasks</button>
+ <button onclick="showTab('invite',this)"><span>♧</span>Invite</button>
+ <button onclick="showTab('withdraw',this)"><span>＄</span>Withdraw</button>
+</nav>
+<script>
+function showTab(id,btn){
+ document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+}
+</script>
+</body>
+</html>
