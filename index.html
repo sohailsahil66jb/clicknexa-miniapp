@@ -190,7 +190,8 @@ window.addEventListener("load",telegramLogin);
   }
 
   try {
-    await show_12508146();
+   const ymid = crypto.randomUUID();
+await show_12508146({ ymid });
     alert("Ad completed!");
   } catch (error) {
     alert("Ad could not be shown. Please try again.");
