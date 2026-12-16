@@ -183,6 +183,19 @@ async function telegramLogin(){
 }
 
 window.addEventListener("load",telegramLogin);
+ async function watchAd() {
+  if (typeof show_12508146 !== "function") {
+    alert("Ad is not ready. Please try again.");
+    return;
+  }
+
+  try {
+    await show_12508146();
+    alert("Ad completed!");
+  } catch (error) {
+    alert("Ad could not be shown. Please try again.");
+  }
+ }
 </script>
 
 </body>
