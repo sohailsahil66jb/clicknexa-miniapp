@@ -5,6 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ClickNexa</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f7f7f4;color:#202536;font-family:Arial,sans-serif;padding-bottom:78px}
@@ -22,7 +25,6 @@ h3{font-size:18px;margin:24px 0 12px}
 .ad{background:linear-gradient(120deg,#fff,#f1f2f5);border:1px solid #d8c58a;border-radius:17px;padding:17px;display:flex;align-items:center;gap:13px}
 .play{height:55px;width:55px;flex-shrink:0;border-radius:50%;background:#20243a;color:#f5d77c;display:grid;place-items:center;font-size:23px}
 button{border:0;border-radius:10px;background:#d7b65f;color:#292719;padding:12px 15px;font-weight:bold;cursor:pointer}
-.ad button{margin-left:auto}
 .sub{font-size:12px;color:#858585;margin-top:7px;line-height:1.5}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
 .stat{background:#f8f7f2;border:1px solid #eee9dc;border-radius:15px;padding:15px}
@@ -36,19 +38,26 @@ nav span{display:block;font-size:21px;margin-bottom:4px}
 .section.active{display:block}
 </style>
 </head>
+
 <body>
 <header>
  <div>
   <div class="logo">✦ Click<span>Nexa</span></div>
   <div class="sub">EARN SMARTLY</div>
  </div>
- <div class="pill">Customer Support</div>
+ <div class="pill" id="loginStatus">Connecting...</div>
 </header>
 
 <main>
+
+ <div class="panel">
+  <b id="userName">Telegram User</b>
+  <div class="sub" id="loginMessage">Please wait, logging in...</div>
+ </div>
+
  <div class="balance">
   <div class="muted">TOTAL BALANCE</div>
-  <div class="amount">PKR 0.00</div>
+  <div class="amount" id="balance">PKR 0.00</div>
   <div class="muted">Available balance</div>
   <div class="quick"><span>◉ Watch Ads</span><span>✓ Tasks</span><span>♧ Invite</span></div>
  </div>
@@ -83,6 +92,7 @@ nav span{display:block;font-size:21px;margin-bottom:4px}
   <h3>Withdraw Earnings</h3>
   <div class="panel"><b>JazzCash / Easypaisa</b><p class="sub">Withdrawal requests will be enabled after payment setup and verification.</p></div>
  </section>
+
 </main>
 
 <nav>
@@ -91,6 +101,7 @@ nav span{display:block;font-size:21px;margin-bottom:4px}
  <button onclick="showTab('invite',this)"><span>♧</span>Invite</button>
  <button onclick="showTab('withdraw',this)"><span>＄</span>Withdraw</button>
 </nav>
+
 <script>
 function showTab(id,btn){
  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
@@ -98,6 +109,67 @@ function showTab(id,btn){
  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
  btn.classList.add('active');
 }
+
+// SUPABASE SETTINGS
+const FUNCTION_URL = "https://mniljvzgjwtsojxwvtdb.supabase.co/functions/v1/telegram-login";
+
+const SUPABASE_PUBLIC_KEY = "sb_publishable_FPKl86D4kJmNYzxlk9HIqA_9a2eJEbT";
+
+async function telegramLogin(){
+
+ const status = document.getElementById("loginStatus");
+ const message = document.getElementById("loginMessage");
+
+ try {
+   const tg = window.Telegram.WebApp;
+   tg.ready();
+   tg.expand();
+
+   const initData = tg.initData;
+
+   if(!initData){
+     status.textContent = "Open in Telegram";
+     message.textContent = "Please open ClickNexa from your Telegram bot.";
+     return;
+   }
+
+   status.textContent = "Logging in...";
+
+   const response = await fetch(FUNCTION_URL,{
+     method:"POST",
+     headers:{
+       "Content-Type":"application/json",
+       "apikey":SUPABASE_PUBLIC_KEY
+     },
+     body:JSON.stringify({initData:initData})
+   });
+
+   const result = await response.json();
+
+   if(!response.ok || !result.success){
+     throw new Error(result.error || "Login failed");
+   }
+
+   const user = result.user;
+
+   document.getElementById("userName").textContent =
+     user.username || "Telegram User";
+
+   document.getElementById("balance").textContent =
+     "PKR " + Number(user.balance || 0).toFixed(2);
+
+   status.textContent = "Logged In ✓";
+   message.textContent = "Telegram login successful!";
+
+ } catch(error) {
+   console.error("Login error:",error);
+   status.textContent = "Login Failed";
+   message.textContent = error.message || "Please try again.";
+ }
+}
+
+window.addEventListener("load",telegramLogin);
 </script>
+
 </body>
 </html>
