@@ -180,7 +180,9 @@ async function telegramLogin(){
    }
 
    const user = result.user;
-
+  
+document.getElementById("referralLink").value =
+  "https://t.me/ClickNexaEarnBot?start=" + user.telegram_id;
    document.getElementById("userName").textContent =
      user.username || "Telegram User";
 
