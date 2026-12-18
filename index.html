@@ -421,8 +421,7 @@ async function watchAd(){
  message.textContent="Opening advertisement...";
 
  try{
-  const ymid=String(currentUser.telegram_id)+"_"+
-   crypto.randomUUID();
+  const ymid = crypto.randomUUID();
 
   await window.show_12508146({ymid:ymid});
 
