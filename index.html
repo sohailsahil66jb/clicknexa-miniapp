@@ -57,25 +57,26 @@ nav span{display:block;font-size:21px;margin-bottom:4px}
 
 <main>
 
-<div class="panel">
- <b id="userName">Telegram User</b>
- <div class="sub" id="userId">User ID: Waiting...</div>
- <div class="sub" id="loginMessage">Connecting to Telegram...</div>
-</div>
-
-<div class="balance">
- <div class="muted">TOTAL BALANCE</div>
- <div class="amount" id="balance">PKR 0.00</div>
- <div class="muted">Available balance</div>
- <div class="quick">
-  <span>◉ Watch Ads</span>
-  <span>✓ Tasks</span>
-  <span>♧ Invite</span>
- </div>
-</div>
-
-<!-- ADS TAB -->
+<!-- PAGE 1: WATCH ADS -->
 <section id="ads" class="section active">
+
+ <div class="panel">
+  <b id="userName">Telegram User</b>
+  <div class="sub" id="userId">User ID: Waiting...</div>
+  <div class="sub" id="loginMessage">Connecting to Telegram...</div>
+ </div>
+
+ <div class="balance">
+  <div class="muted">TOTAL BALANCE</div>
+  <div class="amount" id="balance">PKR 0.00</div>
+  <div class="muted">Available balance</div>
+  <div class="quick">
+   <span>◉ Watch Ads</span>
+   <span>✓ Tasks</span>
+   <span>♧ Invite</span>
+  </div>
+ </div>
+
  <h3>Watch Ads & Earn</h3>
 
  <div class="panel">
@@ -105,14 +106,17 @@ nav span{display:block;font-size:21px;margin-bottom:4px}
 
   <div class="sub" id="adMessage"></div>
  </div>
+
 </section>
 
-<!-- TASK TAB -->
+<!-- PAGE 2: TASKS -->
 <section id="tasks" class="section">
+
  <h3>Complete Tasks</h3>
 
  <div class="panel">
   <b>📲 Download & Sign Up</b>
+
   <p class="sub">
    1. Open the app using the button below.<br>
    2. Download and complete signup.<br>
@@ -139,21 +143,27 @@ nav span{display:block;font-size:21px;margin-bottom:4px}
   <p class="sub">Reward: PKR 20 after admin approval.</p>
   <p class="sub" id="taskMessage"></p>
  </div>
+
 </section>
 
-<!-- INVITE TAB -->
+<!-- PAGE 3: REFERRAL -->
 <section id="invite" class="section">
+
  <h3>Invite Friends</h3>
 
  <div class="panel">
   <b>Grow with ClickNexa</b>
-  <p class="sub">Earn PKR 20 for each successful verified referral.</p>
+
+  <p class="sub">
+   Earn PKR 20 for each successful verified referral.
+  </p>
 
   <div class="stats">
    <div class="stat">
     <small>SUCCESSFUL REFERRALS</small>
     <b id="refCount">0</b>
    </div>
+
    <div class="stat">
     <small>REFERRAL REWARD</small>
     <b>PKR 20</b>
@@ -172,14 +182,17 @@ nav span{display:block;font-size:21px;margin-bottom:4px}
    Share with Friends
   </button>
  </div>
+
 </section>
 
-<!-- WITHDRAW TAB -->
+<!-- PAGE 4: WITHDRAW -->
 <section id="withdraw" class="section">
+
  <h3>Withdraw Earnings</h3>
 
  <div class="panel">
   <b>JazzCash / Easypaisa</b>
+
   <p class="sub">Minimum withdrawal: PKR 100</p>
 
   <button class="action" onclick="showWithdrawForm()">
@@ -188,9 +201,7 @@ nav span{display:block;font-size:21px;margin-bottom:4px}
 
   <div id="withdrawForm" class="hidden">
 
-   <div class="notice" id="withdrawNotice">
-    Withdrawal requires at least 2 successful referrals.
-   </div>
+   <div class="notice" id="withdrawNotice"></div>
 
    <select id="paymentMethod" class="field">
     <option value="Easypaisa">Easypaisa</option>
@@ -213,21 +224,26 @@ nav span{display:block;font-size:21px;margin-bottom:4px}
 
   <p class="sub" id="withdrawMessage"></p>
  </div>
+
 </section>
 
 </main>
 
+<!-- FOUR PAGE BOTTOM NAVIGATION -->
 <nav>
- <button class="active" onclick="showTab('ads',this)">
+ <button class="active" data-page="ads" onclick="showTab('ads',this)">
   <span>▶</span>Ads
  </button>
- <button onclick="showTab('tasks',this)">
+
+ <button data-page="tasks" onclick="showTab('tasks',this)">
   <span>☑</span>Tasks
  </button>
- <button onclick="showTab('invite',this)">
-  <span>♧</span>Invite
+
+ <button data-page="invite" onclick="showTab('invite',this)">
+  <span>♧</span>Referral
  </button>
- <button onclick="showTab('withdraw',this)">
+
+ <button data-page="withdraw" onclick="showTab('withdraw',this)">
   <span>＄</span>Withdraw
  </button>
 </nav>
@@ -247,31 +263,46 @@ let dashboardData = {};
 
 const tg = window.Telegram.WebApp;
 
+// CHANGE BETWEEN FOUR PAGES
 function showTab(id,btn){
- document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
- btn.classList.add('active');
+ document.querySelectorAll('.section').forEach(section=>{
+  section.classList.remove('active');
+ });
+
+ const page=document.getElementById(id);
+
+ if(page){
+  page.classList.add('active');
+ }
+
+ document.querySelectorAll('nav button').forEach(button=>{
+  button.classList.remove('active');
+ });
+
+ if(btn){
+  btn.classList.add('active');
+ }
 }
 
+// TELEGRAM LOGIN
 async function telegramLogin(){
- const status = document.getElementById("loginStatus");
- const message = document.getElementById("loginMessage");
+ const status=document.getElementById("loginStatus");
+ const message=document.getElementById("loginMessage");
 
  try{
   tg.ready();
   tg.expand();
 
-  const initData = tg.initData;
+  const initData=tg.initData;
 
   if(!initData){
    throw new Error("Open ClickNexa from Telegram Mini App.");
   }
 
-  status.textContent = "Logging in...";
-  message.textContent = "Verifying your Telegram account...";
+  status.textContent="Logging in...";
+  message.textContent="Verifying your Telegram account...";
 
-  const response = await fetch(FUNCTION_URL,{
+  const response=await fetch(FUNCTION_URL,{
    method:"POST",
    headers:{
     "Content-Type":"application/json",
@@ -280,40 +311,39 @@ async function telegramLogin(){
    body:JSON.stringify({initData:initData})
   });
 
-  const result = await response.json();
+  const result=await response.json();
 
   if(!response.ok || !result.success){
    throw new Error(result.error || result.message || "Login failed");
   }
 
-  currentUser = result.user;
+  currentUser=result.user;
 
-  document.getElementById("userName").textContent =
+  document.getElementById("userName").textContent=
    currentUser.username || "Telegram User";
 
-  document.getElementById("userId").textContent =
-   "Telegram ID: " + currentUser.telegram_id;
+  document.getElementById("userId").textContent=
+   "Telegram ID: "+currentUser.telegram_id;
 
-  document.getElementById("referralLink").value =
-   "https://t.me/ClickNexaEarnBot?startapp=ref_" +
+  document.getElementById("referralLink").value=
+   "https://t.me/ClickNexaEarnBot?startapp=ref_"+
    currentUser.telegram_id;
 
-  status.textContent = "Logged In ✓";
-  message.textContent = "Telegram login successful!";
+  status.textContent="Logged In ✓";
+  message.textContent="Telegram login successful!";
 
   await loadDashboard();
 
  }catch(error){
   console.error(error);
-  status.textContent = "Login Failed";
-  message.textContent = error.message;
+  status.textContent="Login Failed";
+  message.textContent=error.message;
  }
 }
 
+// API REQUEST
 async function apiRequest(action,extra={}){
- const initData = tg.initData;
-
- const response = await fetch(API_URL,{
+ const response=await fetch(API_URL,{
   method:"POST",
   headers:{
    "Content-Type":"application/json",
@@ -321,12 +351,12 @@ async function apiRequest(action,extra={}){
   },
   body:JSON.stringify({
    action:action,
-   initData:initData,
+   initData:tg.initData,
    ...extra
   })
  });
 
- const result = await response.json();
+ const result=await response.json();
 
  if(!response.ok || result.success===false){
   throw new Error(result.message || result.error || "Request failed");
@@ -335,29 +365,34 @@ async function apiRequest(action,extra={}){
  return result;
 }
 
+// LOAD ACCOUNT DATA
 async function loadDashboard(){
  try{
-  const result = await apiRequest("dashboard");
-  const data = result.data || result;
+  const result=await apiRequest("dashboard");
+  const data=result.data || result;
 
-  dashboardData = data;
+  dashboardData=data;
 
-  document.getElementById("balance").textContent =
-   "PKR " + Number(data.balance || 0).toFixed(2);
+  document.getElementById("balance").textContent=
+   "PKR "+Number(data.balance || 0).toFixed(2);
 
-  document.getElementById("refCount").textContent =
+  document.getElementById("refCount").textContent=
    data.referral_count || 0;
 
-  document.getElementById("adCount").textContent =
-   (data.today_ads || 0) + " / 20";
+  document.getElementById("adCount").textContent=
+   (data.today_ads || 0)+" / 20";
 
-  document.getElementById("adEarned").textContent =
-   "PKR " + Number(data.ad_earned || 0).toFixed(2);
+  document.getElementById("adEarned").textContent=
+   "PKR "+Number(data.ad_earned || 0).toFixed(2);
+
+  const watchButton=document.getElementById("watchButton");
 
   if(Number(data.today_ads || 0)>=20){
-   document.getElementById("watchButton").disabled=true;
-   document.getElementById("adMessage").textContent =
+   watchButton.disabled=true;
+   document.getElementById("adMessage").textContent=
     "Daily limit reached. Come back tomorrow.";
+  }else{
+   watchButton.disabled=false;
   }
 
  }catch(error){
@@ -365,9 +400,10 @@ async function loadDashboard(){
  }
 }
 
+// WATCH ADS
 async function watchAd(){
- const button = document.getElementById("watchButton");
- const message = document.getElementById("adMessage");
+ const button=document.getElementById("watchButton");
+ const message=document.getElementById("adMessage");
 
  if(!currentUser) return;
 
@@ -376,7 +412,7 @@ async function watchAd(){
   return;
  }
 
- if(typeof window.show_12508146 !== "function"){
+ if(typeof window.show_12508146!=="function"){
   message.textContent="Ad is not ready. Please try again.";
   return;
  }
@@ -385,22 +421,26 @@ async function watchAd(){
  message.textContent="Opening advertisement...";
 
  try{
-  const ymid =
-   String(currentUser.telegram_id) + "_" + crypto.randomUUID();
+  const ymid=String(currentUser.telegram_id)+"_"+
+   crypto.randomUUID();
 
   await window.show_12508146({ymid:ymid});
 
-  message.textContent =
+  message.textContent=
    "Ad opened. Reward is added after Monetag confirms a valued ad.";
 
  }catch(error){
   message.textContent="Ad could not be shown. Please try again.";
  }
 
- button.disabled=false;
  await loadDashboard();
+
+ if(Number(dashboardData.today_ads || 0)<20){
+  button.disabled=false;
+ }
 }
 
+// SUBMIT TASK SCREENSHOT
 async function submitProof(){
  const file=document.getElementById("proofFile").files[0];
  const message=document.getElementById("taskMessage");
@@ -426,6 +466,7 @@ async function submitProof(){
 
  try{
   const formData=new FormData();
+
   formData.append("action","submit_proof");
   formData.append("initData",tg.initData);
   formData.append("proof",file);
@@ -444,7 +485,9 @@ async function submitProof(){
    throw new Error(result.message || result.error || "Upload failed");
   }
 
-  message.textContent="Screenshot submitted. Wait for admin approval.";
+  message.textContent=
+   "Screenshot submitted. Wait for admin approval.";
+
   document.getElementById("proofFile").value="";
 
  }catch(error){
@@ -454,6 +497,7 @@ async function submitProof(){
  button.disabled=false;
 }
 
+// COPY REFERRAL
 async function copyReferral(){
  const link=document.getElementById("referralLink").value;
 
@@ -470,6 +514,7 @@ async function copyReferral(){
  }
 }
 
+// SHARE REFERRAL
 function shareReferral(){
  const link=document.getElementById("referralLink").value;
 
@@ -479,12 +524,14 @@ function shareReferral(){
  }
 
  const text="Join ClickNexa and start earning!";
+
  const shareUrl="https://t.me/share/url?url="+
   encodeURIComponent(link)+"&text="+encodeURIComponent(text);
 
  window.open(shareUrl,"_blank");
 }
 
+// OPEN WITHDRAWAL FORM
 function showWithdrawForm(){
  const form=document.getElementById("withdrawForm");
  const notice=document.getElementById("withdrawNotice");
@@ -497,36 +544,42 @@ function showWithdrawForm(){
  const balance=Number(dashboardData.balance || 0);
  const referrals=Number(dashboardData.referral_count || 0);
 
+ const fields=form.querySelectorAll("input,select,button");
+
  if(balance<100){
   notice.textContent="Minimum balance required is PKR 100.";
-  form.querySelectorAll("input,select,button").forEach(el=>{
-   el.disabled=true;
-  });
+  fields.forEach(el=>el.disabled=true);
   return;
  }
 
  if(referrals<2){
-  notice.textContent="You need 2 successful referrals before withdrawal.";
-  form.querySelectorAll("input,select,button").forEach(el=>{
-   el.disabled=true;
-  });
+  notice.textContent=
+   "You need 2 successful referrals before withdrawal.";
+  fields.forEach(el=>el.disabled=true);
   return;
  }
 
  notice.textContent="You can submit your withdrawal request.";
- form.querySelectorAll("input,select,button").forEach(el=>{
-  el.disabled=false;
- });
+
+ fields.forEach(el=>el.disabled=false);
  message.textContent="";
 }
 
+// SUBMIT WITHDRAWAL
 async function submitWithdrawal(){
  const message=document.getElementById("withdrawMessage");
 
- const payment_method=document.getElementById("paymentMethod").value;
- const account_name=document.getElementById("accountName").value.trim();
- const account_number=document.getElementById("accountNumber").value.trim();
- const amount=Number(document.getElementById("withdrawAmount").value);
+ const payment_method=
+  document.getElementById("paymentMethod").value;
+
+ const account_name=
+  document.getElementById("accountName").value.trim();
+
+ const account_number=
+  document.getElementById("accountNumber").value.trim();
+
+ const amount=
+  Number(document.getElementById("withdrawAmount").value);
 
  if(!account_name || !account_number || !amount){
   message.textContent="Please fill in all fields.";
@@ -548,7 +601,9 @@ async function submitWithdrawal(){
    amount:amount
   });
 
-  message.textContent=result.message || "Withdrawal request submitted.";
+  message.textContent=
+   result.message || "Withdrawal request submitted.";
+
   await loadDashboard();
 
  }catch(error){
@@ -556,6 +611,7 @@ async function submitWithdrawal(){
  }
 }
 
+// START APP
 window.addEventListener("load",telegramLogin);
 </script>
 
