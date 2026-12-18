@@ -2,414 +2,562 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ClickNexa</title>
+<script src="https://libtl.com/sdk.js" data-zone="12508146" data-sdk="show_12508146"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClickNexa</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script src="https://libtl.com/sdk.js" data-zone="12508146" data-sdk="show_12508146"></script>
-
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 16px;
-      background: #101827;
-      color: white;
-      font-family: Arial, sans-serif;
-    }
-    .container { max-width: 500px; margin: auto; }
-    .header { text-align: center; padding: 18px 0; }
-    .header h1 { color: #35d0a0; margin-bottom: 5px; }
-    .card {
-      background: #1d293b;
-      border-radius: 14px;
-      padding: 17px;
-      margin: 14px 0;
-    }
-    .balance {
-      text-align: center;
-      background: #173c3b;
-    }
-    .balance h2 { color: #35d0a0; font-size: 32px; margin: 8px; }
-    button {
-      width: 100%;
-      padding: 13px;
-      margin-top: 10px;
-      border: 0;
-      border-radius: 9px;
-      background: #35d0a0;
-      color: #10231e;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    button:disabled { opacity: .5; }
-    input, select {
-      width: 100%;
-      padding: 12px;
-      margin-top: 9px;
-      border: 1px solid #46546a;
-      border-radius: 8px;
-      background: #101827;
-      color: white;
-      font-size: 15px;
-    }
-    .small { color: #aab6c8; font-size: 13px; }
-    .status { color: #35d0a0; margin-top: 10px; }
-    .hidden { display: none; }
-    .task-title { color: #35d0a0; }
-    h3 { margin-top: 0; }
-  </style>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f7f4;color:#202536;font-family:Arial,sans-serif;padding-bottom:78px}
+header{background:white;padding:17px 20px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px #00000008}
+.logo{font-size:25px;font-weight:800;color:#202536}
+.logo span{color:#c69c3c}
+.pill{background:#fff8df;border:1px solid #e8d9a9;border-radius:20px;padding:9px 12px;font-size:12px;color:#78652d}
+main{padding:18px}
+.balance{background:linear-gradient(120deg,#292719,#62502b);border-radius:23px;padding:22px;color:white;box-shadow:0 8px 20px #8b754022}
+.muted{font-size:12px;color:#d9cfac}
+.amount{font-size:35px;color:#f5d77c;font-weight:800;margin:12px 0 5px}
+.quick{display:flex;justify-content:space-between;border-top:1px solid #ffffff30;margin-top:20px;padding-top:16px;font-size:12px;color:#f0e1b5}
+h3{font-size:18px;margin:24px 0 12px}
+.panel{background:white;border:1px solid #eee8d7;border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 5px 18px #00000008}
+.ad{background:linear-gradient(120deg,#fff,#f1f2f5);border:1px solid #d8c58a;border-radius:17px;padding:17px;display:flex;align-items:center;gap:13px}
+.play{height:55px;width:55px;flex-shrink:0;border-radius:50%;background:#20243a;color:#f5d77c;display:grid;place-items:center;font-size:23px}
+button{border:0;border-radius:10px;background:#d7b65f;color:#292719;padding:12px 15px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+.sub{font-size:12px;color:#858585;margin-top:7px;line-height:1.5}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.stat{background:#f8f7f2;border:1px solid #eee9dc;border-radius:15px;padding:15px}
+.stat b{display:block;font-size:23px;margin-top:8px}
+.stat small{color:#858585}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e8e2d4;display:grid;grid-template-columns:repeat(4,1fr);padding:10px 4px max(10px,env(safe-area-inset-bottom));z-index:5}
+nav button{background:white;color:#888;border-radius:10px;padding:8px 2px;font-size:12px}
+nav button.active{background:#fff8e3;color:#96752d}
+nav span{display:block;font-size:21px;margin-bottom:4px}
+.section{display:none}
+.section.active{display:block}
+#loginMessage{overflow-wrap:anywhere}
+.field{width:100%;padding:13px;margin-top:10px;border:1px solid #ddd;border-radius:10px;background:white;color:#202536;font-size:14px}
+.action{width:100%;margin-top:12px}
+.hidden{display:none}
+.notice{background:#fff8e3;border:1px solid #e8d9a9;border-radius:12px;padding:12px;color:#78652d;font-size:13px;margin-top:12px}
+</style>
 </head>
 
 <body>
-<div class="container">
 
-  <div class="header">
-    <h1>ClickNexa</h1>
-    <p class="small">Earn rewards with ClickNexa</p>
-  </div>
+<header>
+ <div>
+  <div class="logo">✦ Click<span>Nexa</span></div>
+  <div class="sub">EARN SMARTLY</div>
+ </div>
+ <div class="pill" id="loginStatus">Connecting...</div>
+</header>
 
-  <div id="loading" class="card">Connecting to Telegram...</div>
-  <div id="error" class="card hidden"></div>
+<main>
 
-  <div id="app" class="hidden">
-
-    <div class="card">
-      <h3 id="welcome">Welcome</h3>
-      <p class="small">Your ClickNexa account</p>
-    </div>
-
-    <div class="card balance">
-      <p>Your Balance</p>
-      <h2>Rs. <span id="balance">0.00</span></h2>
-      <p class="small">Available reward balance</p>
-    </div>
-
-    <div class="card">
-      <h3>Watch Ads</h3>
-      <p>Reward: Rs. 0.25 per valued ad</p>
-      <p class="small">Daily limit: 20 ads</p>
-      <p>Today's ads: <b id="adCount">0</b> / 20</p>
-      <button id="watchButton" onclick="watchAd()">Watch Ad</button>
-      <p id="adMessage" class="small"></p>
-    </div>
-
-    <div class="card">
-      <h3 class="task-title">Download & Sign Up</h3>
-      <p>1. Open the app using the button below.</p>
-      <p>2. Download and complete signup.</p>
-      <p>3. Exchange 60 Coins in that app.</p>
-      <p>4. Upload your screenshot proof here.</p>
-      <a href="https://s.hifamiapp.com/1/E5vXKxqha"
-         target="_blank"
-         style="color:#35d0a0;">Open App</a>
-
-      <input type="file" id="proofFile" accept="image/*">
-      <button onclick="submitProof()">Submit Screenshot</button>
-      <p class="small">Reward: Rs. 20 after admin approval.</p>
-      <p id="taskMessage" class="small"></p>
-    </div>
-
-    <div class="card">
-      <h3>Invite Friends</h3>
-      <p>Earn Rs. 20 for each successful verified referral.</p>
-      <p>Your successful referrals: <b id="refCount">0</b></p>
-      <input id="refLink" readonly>
-      <button onclick="copyReferral()">Copy Referral Link</button>
-      <button onclick="shareReferral()">Share Referral Link</button>
-    </div>
-
-    <div class="card">
-      <h3>Withdraw</h3>
-      <p>Minimum withdrawal: Rs. 100</p>
-      <p class="small">You need 2 successful referrals to withdraw.</p>
-
-      <button onclick="showWithdraw()">Open Withdrawal Form</button>
-
-      <div id="withdrawForm" class="hidden">
-        <select id="paymentMethod">
-          <option value="Easypaisa">Easypaisa</option>
-          <option value="JazzCash">JazzCash</option>
-        </select>
-        <input id="accountName" placeholder="Account Holder Name">
-        <input id="accountNumber" placeholder="Mobile Account Number">
-        <input id="withdrawAmount" type="number" min="100" placeholder="Amount (Rs.)">
-        <button onclick="submitWithdrawal()">Submit Withdrawal</button>
-      </div>
-      <p id="withdrawMessage" class="small"></p>
-    </div>
-
-  </div>
+<div class="panel">
+ <b id="userName">Telegram User</b>
+ <div class="sub" id="userId">User ID: Waiting...</div>
+ <div class="sub" id="loginMessage">Connecting to Telegram...</div>
 </div>
 
+<div class="balance">
+ <div class="muted">TOTAL BALANCE</div>
+ <div class="amount" id="balance">PKR 0.00</div>
+ <div class="muted">Available balance</div>
+ <div class="quick">
+  <span>◉ Watch Ads</span>
+  <span>✓ Tasks</span>
+  <span>♧ Invite</span>
+ </div>
+</div>
+
+<!-- ADS TAB -->
+<section id="ads" class="section active">
+ <h3>Watch Ads & Earn</h3>
+
+ <div class="panel">
+  <div class="ad">
+   <div class="play">▶</div>
+   <div style="flex:1">
+    <b>Watch Advertisement</b>
+    <div class="sub">Earn PKR 0.25 per valued ad</div>
+   </div>
+   <button id="watchButton" onclick="watchAd()">Watch Now</button>
+  </div>
+
+  <div class="sub" style="margin-top:18px">
+   Daily limit: 20 ads
+  </div>
+
+  <div class="stats">
+   <div class="stat">
+    <small>TODAY WATCHED</small>
+    <b id="adCount">0 / 20</b>
+   </div>
+   <div class="stat">
+    <small>TOTAL EARNED</small>
+    <b id="adEarned">PKR 0</b>
+   </div>
+  </div>
+
+  <div class="sub" id="adMessage"></div>
+ </div>
+</section>
+
+<!-- TASK TAB -->
+<section id="tasks" class="section">
+ <h3>Complete Tasks</h3>
+
+ <div class="panel">
+  <b>📲 Download & Sign Up</b>
+  <p class="sub">
+   1. Open the app using the button below.<br>
+   2. Download and complete signup.<br>
+   3. Exchange 60 Coins in that app.<br>
+   4. Upload your screenshot proof here.
+  </p>
+
+  <a href="https://s.hifamiapp.com/1/E5vXKxqha"
+     target="_blank"
+     style="display:block;text-decoration:none;text-align:center;background:#d7b65f;color:#292719;padding:13px;border-radius:10px;font-weight:bold;margin-top:14px">
+    Open App
+  </a>
+
+  <div class="sub" style="margin-top:15px">
+   Upload your screenshot (maximum 5 MB)
+  </div>
+
+  <input class="field" type="file" id="proofFile" accept="image/*">
+
+  <button class="action" id="proofButton" onclick="submitProof()">
+   Submit Screenshot
+  </button>
+
+  <p class="sub">Reward: PKR 20 after admin approval.</p>
+  <p class="sub" id="taskMessage"></p>
+ </div>
+</section>
+
+<!-- INVITE TAB -->
+<section id="invite" class="section">
+ <h3>Invite Friends</h3>
+
+ <div class="panel">
+  <b>Grow with ClickNexa</b>
+  <p class="sub">Earn PKR 20 for each successful verified referral.</p>
+
+  <div class="stats">
+   <div class="stat">
+    <small>SUCCESSFUL REFERRALS</small>
+    <b id="refCount">0</b>
+   </div>
+   <div class="stat">
+    <small>REFERRAL REWARD</small>
+    <b>PKR 20</b>
+   </div>
+  </div>
+
+  <input id="referralLink" type="text" readonly
+   placeholder="Your referral link will appear here"
+   class="field">
+
+  <button onclick="copyReferral()" class="action">
+   Copy Referral Link
+  </button>
+
+  <button onclick="shareReferral()" class="action">
+   Share with Friends
+  </button>
+ </div>
+</section>
+
+<!-- WITHDRAW TAB -->
+<section id="withdraw" class="section">
+ <h3>Withdraw Earnings</h3>
+
+ <div class="panel">
+  <b>JazzCash / Easypaisa</b>
+  <p class="sub">Minimum withdrawal: PKR 100</p>
+
+  <button class="action" onclick="showWithdrawForm()">
+   Open Withdrawal Form
+  </button>
+
+  <div id="withdrawForm" class="hidden">
+
+   <div class="notice" id="withdrawNotice">
+    Withdrawal requires at least 2 successful referrals.
+   </div>
+
+   <select id="paymentMethod" class="field">
+    <option value="Easypaisa">Easypaisa</option>
+    <option value="JazzCash">JazzCash</option>
+   </select>
+
+   <input id="accountName" class="field"
+    type="text" placeholder="Account Holder Name">
+
+   <input id="accountNumber" class="field"
+    type="tel" placeholder="Mobile Account Number">
+
+   <input id="withdrawAmount" class="field"
+    type="number" min="100" placeholder="Amount (PKR)">
+
+   <button class="action" onclick="submitWithdrawal()">
+    Submit Withdrawal
+   </button>
+  </div>
+
+  <p class="sub" id="withdrawMessage"></p>
+ </div>
+</section>
+
+</main>
+
+<nav>
+ <button class="active" onclick="showTab('ads',this)">
+  <span>▶</span>Ads
+ </button>
+ <button onclick="showTab('tasks',this)">
+  <span>☑</span>Tasks
+ </button>
+ <button onclick="showTab('invite',this)">
+  <span>♧</span>Invite
+ </button>
+ <button onclick="showTab('withdraw',this)">
+  <span>＄</span>Withdraw
+ </button>
+</nav>
+
 <script>
-const SUPABASE_URL = "https://mniljvzgjwtsojxwvtdb.supabase.co";
-const SUPABASE_KEY = "sb_publishable_FPKl86D4kJmNYzxlk9HIqA_9a2eJEbT";
+const FUNCTION_URL =
+"https://mniljvzgjwtsojxwvtdb.supabase.co/functions/v1/telegram-login";
 
-const LOGIN_URL = SUPABASE_URL + "/functions/v1/telegram-login";
-const API_URL = SUPABASE_URL + "/functions/v1/clicknexa-api";
+const API_URL =
+"https://mniljvzgjwtsojxwvtdb.supabase.co/functions/v1/clicknexa-api";
 
-const tg = window.Telegram.WebApp;
-tg.ready();
-tg.expand();
+const SUPABASE_PUBLIC_KEY =
+"sb_publishable_FPKl86D4kJmNYzxlk9HIqA_9a2eJEbT";
 
 let currentUser = null;
-let initData = tg.initData || "";
+let dashboardData = {};
 
-function showError(message) {
-  document.getElementById("loading").classList.add("hidden");
-  const box = document.getElementById("error");
-  box.textContent = message;
-  box.classList.remove("hidden");
+const tg = window.Telegram.WebApp;
+
+function showTab(id,btn){
+ document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
 }
 
-async function login() {
-  if (!initData) {
-    showError("Please open ClickNexa from your Telegram bot.");
-    return;
+async function telegramLogin(){
+ const status = document.getElementById("loginStatus");
+ const message = document.getElementById("loginMessage");
+
+ try{
+  tg.ready();
+  tg.expand();
+
+  const initData = tg.initData;
+
+  if(!initData){
+   throw new Error("Open ClickNexa from Telegram Mini App.");
   }
 
-  try {
-    const response = await fetch(LOGIN_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "apikey": SUPABASE_KEY,
-        "Authorization": "Bearer " + SUPABASE_KEY
-      },
-      body: JSON.stringify({ initData: initData })
-    });
+  status.textContent = "Logging in...";
+  message.textContent = "Verifying your Telegram account...";
 
-    const result = await response.json();
-
-    if (!response.ok || !result.success) {
-      throw new Error(result.message || "Telegram login failed.");
-    }
-
-    currentUser = result.user;
-
-    document.getElementById("loading").classList.add("hidden");
-    document.getElementById("app").classList.remove("hidden");
-
-    document.getElementById("welcome").textContent =
-      "Welcome " + (currentUser.username || "User");
-
-    const referralLink =
-      "https://t.me/ClickNexaEarnBot?startapp=ref_" +
-      currentUser.telegram_id;
-
-    document.getElementById("refLink").value = referralLink;
-
-    await loadDashboard();
-
-  } catch (error) {
-    showError(error.message || "Login failed. Please try again.");
-  }
-}
-
-async function apiRequest(action, extra = {}) {
-  const response = await fetch(API_URL, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "apikey": SUPABASE_KEY,
-      "Authorization": "Bearer " + SUPABASE_KEY
-    },
-    body: JSON.stringify({
-      action: action,
-      initData: initData,
-      ...extra
-    })
+  const response = await fetch(FUNCTION_URL,{
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json",
+    "apikey":SUPABASE_PUBLIC_KEY
+   },
+   body:JSON.stringify({initData:initData})
   });
 
   const result = await response.json();
 
-  if (!response.ok || result.success === false) {
-    throw new Error(result.message || "Request failed.");
+  if(!response.ok || !result.success){
+   throw new Error(result.error || result.message || "Login failed");
   }
 
-  return result;
-}
+  currentUser = result.user;
 
-async function loadDashboard() {
-  try {
-    const result = await apiRequest("dashboard");
-    const data = result.data || result;
+  document.getElementById("userName").textContent =
+   currentUser.username || "Telegram User";
 
-    document.getElementById("balance").textContent =
-      Number(data.balance || 0).toFixed(2);
+  document.getElementById("userId").textContent =
+   "Telegram ID: " + currentUser.telegram_id;
 
-    document.getElementById("refCount").textContent =
-      data.referral_count || 0;
+  document.getElementById("referralLink").value =
+   "https://t.me/ClickNexaEarnBot?startapp=ref_" +
+   currentUser.telegram_id;
 
-    document.getElementById("adCount").textContent =
-      data.today_ads || 0;
+  status.textContent = "Logged In ✓";
+  message.textContent = "Telegram login successful!";
 
-    if (Number(data.today_ads || 0) >= 20) {
-      document.getElementById("watchButton").disabled = true;
-      document.getElementById("adMessage").textContent =
-        "You have reached today's ad limit.";
-    }
-  } catch (error) {
-    console.log("Dashboard:", error.message);
-  }
-}
-
-async function watchAd() {
-  const button = document.getElementById("watchButton");
-  const message = document.getElementById("adMessage");
-
-  if (typeof window.show_12508146 !== "function") {
-    message.textContent = "Ad service is not available. Please try later.";
-    return;
-  }
-
-  button.disabled = true;
-  message.textContent = "Opening ad...";
-
-  try {
-    const ymid = String(currentUser.telegram_id) + "_" +
-      crypto.randomUUID();
-
-    await window.show_12508146({ ymid: ymid });
-
-    message.textContent =
-      "Ad opened. Reward is added only after Monetag confirms a valued ad.";
-
-  } catch (error) {
-    message.textContent = "Ad could not be opened. Please try again.";
-  }
-
-  button.disabled = false;
   await loadDashboard();
+
+ }catch(error){
+  console.error(error);
+  status.textContent = "Login Failed";
+  message.textContent = error.message;
+ }
 }
 
-async function submitProof() {
-  const file = document.getElementById("proofFile").files[0];
-  const message = document.getElementById("taskMessage");
+async function apiRequest(action,extra={}){
+ const initData = tg.initData;
 
-  if (!file) {
-    message.textContent = "Please select your screenshot first.";
-    return;
-  }
+ const response = await fetch(API_URL,{
+  method:"POST",
+  headers:{
+   "Content-Type":"application/json",
+   "apikey":SUPABASE_PUBLIC_KEY
+  },
+  body:JSON.stringify({
+   action:action,
+   initData:initData,
+   ...extra
+  })
+ });
 
-  if (!file.type.startsWith("image/")) {
-    message.textContent = "Please select an image file.";
-    return;
-  }
+ const result = await response.json();
 
-  if (file.size > 5 * 1024 * 1024) {
-    message.textContent = "Image must be 5 MB or smaller.";
-    return;
-  }
+ if(!response.ok || result.success===false){
+  throw new Error(result.message || result.error || "Request failed");
+ }
 
-  message.textContent = "Submitting screenshot...";
-
-  try {
-    const formData = new FormData();
-    formData.append("action", "submit_proof");
-    formData.append("initData", initData);
-    formData.append("proof", file);
-
-    const response = await fetch(API_URL, {
-      method: "POST",
-      headers: {
-        "apikey": SUPABASE_KEY,
-        "Authorization": "Bearer " + SUPABASE_KEY
-      },
-      body: formData
-    });
-
-    const result = await response.json();
-
-    if (!response.ok || result.success === false) {
-      throw new Error(result.message || "Upload failed.");
-    }
-
-    message.textContent = "Screenshot submitted. Please wait for admin review.";
-    document.getElementById("proofFile").value = "";
-
-  } catch (error) {
-    message.textContent = error.message;
-  }
+ return result;
 }
 
-async function copyReferral() {
-  const link = document.getElementById("refLink").value;
+async function loadDashboard(){
+ try{
+  const result = await apiRequest("dashboard");
+  const data = result.data || result;
 
-  try {
-    await navigator.clipboard.writeText(link);
-    alert("Referral link copied!");
-  } catch (error) {
-    alert("Please copy the referral link manually.");
-  }
-}
+  dashboardData = data;
 
-function shareReferral() {
-  const link = document.getElementById("refLink").value;
-  const text = "Join ClickNexa and earn rewards!";
+  document.getElementById("balance").textContent =
+   "PKR " + Number(data.balance || 0).toFixed(2);
 
-  const shareUrl =
-    "https://t.me/share/url?url=" +
-    encodeURIComponent(link) +
-    "&text=" + encodeURIComponent(text);
+  document.getElementById("refCount").textContent =
+   data.referral_count || 0;
 
-  window.open(shareUrl, "_blank");
-}
+  document.getElementById("adCount").textContent =
+   (data.today_ads || 0) + " / 20";
 
-function showWithdraw() {
-  const form = document.getElementById("withdrawForm");
-  form.classList.toggle("hidden");
-}
+  document.getElementById("adEarned").textContent =
+   "PKR " + Number(data.ad_earned || 0).toFixed(2);
 
-async function submitWithdrawal() {
-  const message = document.getElementById("withdrawMessage");
-
-  const payment_method =
-    document.getElementById("paymentMethod").value;
-
-  const account_name =
-    document.getElementById("accountName").value.trim();
-
-  const account_number =
-    document.getElementById("accountNumber").value.trim();
-
-  const amount =
-    Number(document.getElementById("withdrawAmount").value);
-
-  if (!account_name || !account_number || !amount) {
-    message.textContent = "Please fill in all fields.";
-    return;
+  if(Number(data.today_ads || 0)>=20){
+   document.getElementById("watchButton").disabled=true;
+   document.getElementById("adMessage").textContent =
+    "Daily limit reached. Come back tomorrow.";
   }
 
-  if (amount < 100) {
-    message.textContent = "Minimum withdrawal is Rs. 100.";
-    return;
-  }
-
-  message.textContent = "Submitting withdrawal request...";
-
-  try {
-    const result = await apiRequest("withdraw", {
-      payment_method,
-      account_name,
-      account_number,
-      amount
-    });
-
-    message.textContent =
-      result.message || "Withdrawal request submitted.";
-
-    await loadDashboard();
-
-  } catch (error) {
-    message.textContent = error.message;
-  }
+ }catch(error){
+  console.log("Dashboard error:",error.message);
+ }
 }
 
-login();
+async function watchAd(){
+ const button = document.getElementById("watchButton");
+ const message = document.getElementById("adMessage");
+
+ if(!currentUser) return;
+
+ if(Number(dashboardData.today_ads || 0)>=20){
+  message.textContent="Daily limit reached.";
+  return;
+ }
+
+ if(typeof window.show_12508146 !== "function"){
+  message.textContent="Ad is not ready. Please try again.";
+  return;
+ }
+
+ button.disabled=true;
+ message.textContent="Opening advertisement...";
+
+ try{
+  const ymid =
+   String(currentUser.telegram_id) + "_" + crypto.randomUUID();
+
+  await window.show_12508146({ymid:ymid});
+
+  message.textContent =
+   "Ad opened. Reward is added after Monetag confirms a valued ad.";
+
+ }catch(error){
+  message.textContent="Ad could not be shown. Please try again.";
+ }
+
+ button.disabled=false;
+ await loadDashboard();
+}
+
+async function submitProof(){
+ const file=document.getElementById("proofFile").files[0];
+ const message=document.getElementById("taskMessage");
+ const button=document.getElementById("proofButton");
+
+ if(!file){
+  message.textContent="Please select your screenshot.";
+  return;
+ }
+
+ if(!file.type.startsWith("image/")){
+  message.textContent="Please select an image.";
+  return;
+ }
+
+ if(file.size>5*1024*1024){
+  message.textContent="Image must be 5 MB or smaller.";
+  return;
+ }
+
+ button.disabled=true;
+ message.textContent="Uploading screenshot...";
+
+ try{
+  const formData=new FormData();
+  formData.append("action","submit_proof");
+  formData.append("initData",tg.initData);
+  formData.append("proof",file);
+
+  const response=await fetch(API_URL,{
+   method:"POST",
+   headers:{
+    "apikey":SUPABASE_PUBLIC_KEY
+   },
+   body:formData
+  });
+
+  const result=await response.json();
+
+  if(!response.ok || result.success===false){
+   throw new Error(result.message || result.error || "Upload failed");
+  }
+
+  message.textContent="Screenshot submitted. Wait for admin approval.";
+  document.getElementById("proofFile").value="";
+
+ }catch(error){
+  message.textContent=error.message;
+ }
+
+ button.disabled=false;
+}
+
+async function copyReferral(){
+ const link=document.getElementById("referralLink").value;
+
+ if(!link){
+  alert("Referral link is not ready!");
+  return;
+ }
+
+ try{
+  await navigator.clipboard.writeText(link);
+  alert("Referral link copied!");
+ }catch(error){
+  alert("Please copy the link manually.");
+ }
+}
+
+function shareReferral(){
+ const link=document.getElementById("referralLink").value;
+
+ if(!link){
+  alert("Referral link is not ready!");
+  return;
+ }
+
+ const text="Join ClickNexa and start earning!";
+ const shareUrl="https://t.me/share/url?url="+
+  encodeURIComponent(link)+"&text="+encodeURIComponent(text);
+
+ window.open(shareUrl,"_blank");
+}
+
+function showWithdrawForm(){
+ const form=document.getElementById("withdrawForm");
+ const notice=document.getElementById("withdrawNotice");
+ const message=document.getElementById("withdrawMessage");
+
+ form.classList.toggle("hidden");
+
+ if(form.classList.contains("hidden")) return;
+
+ const balance=Number(dashboardData.balance || 0);
+ const referrals=Number(dashboardData.referral_count || 0);
+
+ if(balance<100){
+  notice.textContent="Minimum balance required is PKR 100.";
+  form.querySelectorAll("input,select,button").forEach(el=>{
+   el.disabled=true;
+  });
+  return;
+ }
+
+ if(referrals<2){
+  notice.textContent="You need 2 successful referrals before withdrawal.";
+  form.querySelectorAll("input,select,button").forEach(el=>{
+   el.disabled=true;
+  });
+  return;
+ }
+
+ notice.textContent="You can submit your withdrawal request.";
+ form.querySelectorAll("input,select,button").forEach(el=>{
+  el.disabled=false;
+ });
+ message.textContent="";
+}
+
+async function submitWithdrawal(){
+ const message=document.getElementById("withdrawMessage");
+
+ const payment_method=document.getElementById("paymentMethod").value;
+ const account_name=document.getElementById("accountName").value.trim();
+ const account_number=document.getElementById("accountNumber").value.trim();
+ const amount=Number(document.getElementById("withdrawAmount").value);
+
+ if(!account_name || !account_number || !amount){
+  message.textContent="Please fill in all fields.";
+  return;
+ }
+
+ if(amount<100){
+  message.textContent="Minimum withdrawal is PKR 100.";
+  return;
+ }
+
+ message.textContent="Submitting request...";
+
+ try{
+  const result=await apiRequest("withdraw",{
+   payment_method:payment_method,
+   account_name:account_name,
+   account_number:account_number,
+   amount:amount
+  });
+
+  message.textContent=result.message || "Withdrawal request submitted.";
+  await loadDashboard();
+
+ }catch(error){
+  message.textContent=error.message;
+ }
+}
+
+window.addEventListener("load",telegramLogin);
 </script>
+
 </body>
 </html>
