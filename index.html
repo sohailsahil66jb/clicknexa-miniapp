@@ -127,7 +127,39 @@ nav span{display:block;font-size:21px;margin-bottom:4px}
  <button onclick="showTab('invite',this)"><span>♧</span>Invite</button>
  <button onclick="showTab('withdraw',this)"><span>＄</span>Withdraw</button>
 </nav>
+async function copyReferral() {
+  const link = document.getElementById("referralLink").value;
 
+  if (!link) {
+    alert("Referral link is not ready!");
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(link);
+    alert("Referral link copied!");
+  } catch (error) {
+    alert("Please copy the link manually.");
+  }
+}
+
+function shareReferral() {
+  const link = document.getElementById("referralLink").value;
+
+  if (!link) {
+    alert("Referral link is not ready!");
+    return;
+  }
+
+  const text = "Join ClickNexa and start earning!";
+  const shareUrl =
+    "https://t.me/share/url?url=" +
+    encodeURIComponent(link) +
+    "&text=" +
+    encodeURIComponent(text);
+
+  window.open(shareUrl, "_blank");
+}
 <script>
 function showTab(id,btn){
  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
