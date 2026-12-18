@@ -89,10 +89,30 @@ nav span{display:block;font-size:21px;margin-bottom:4px}
   <div class="panel"><b>⬇ Download Tasks</b><p class="sub">Verified app offers will appear here after launch.</p></div>
  </section>
 
- <section id="invite" class="section">
+<section id="invite" class="section">
   <h3>Invite Friends</h3>
-  <div class="panel"><b>Grow with ClickNexa</b><p class="sub">Your personal referral link will appear here after setup.</p></div>
- </section>
+
+  <div class="panel">
+    <b>Grow with ClickNexa</b>
+    <p class="sub">Invite your friends and earn rewards.</p>
+
+    <input
+      id="referralLink"
+      type="text"
+      readonly
+      placeholder="Your referral link will appear here"
+      style="width:100%;padding:13px;margin-top:15px;border:1px solid #ddd;border-radius:10px"
+    >
+
+    <button onclick="copyReferral()" style="width:100%;margin-top:12px">
+      Copy Referral Link
+    </button>
+
+    <button onclick="shareReferral()" style="width:100%;margin-top:10px">
+      Share with Friends
+    </button>
+  </div>
+</section>
 
  <section id="withdraw" class="section">
   <h3>Withdraw Earnings</h3>
