@@ -228,6 +228,45 @@ nav.admin-visible {
 </section>
 
 <!-- PAGE 4: WITHDRAW -->
+  <!-- PAGE 4: WITHDRAW -->
+<section id="withdraw" class="section">
+
+ <h3>Withdraw Earnings</h3>
+
+ <div class="panel">
+  <div id="withdrawNotice" class="notice">
+   Minimum withdrawal PKR 100 اور 2 referrals ضروری ہیں۔
+  </div>
+
+  <button class="action" onclick="showWithdrawForm()">
+   Request Withdrawal
+  </button>
+
+  <div id="withdrawForm" class="hidden">
+
+   <select id="paymentMethod" class="field">
+    <option value="Easypaisa">Easypaisa</option>
+    <option value="JazzCash">JazzCash</option>
+   </select>
+
+   <input id="accountName" class="field"
+    type="text" placeholder="Account Name">
+
+   <input id="accountNumber" class="field"
+    type="text" placeholder="Account Number">
+
+   <input id="withdrawAmount" class="field"
+    type="number" min="100" step="0.01"
+    placeholder="Amount in PKR">
+
+   <button class="action" onclick="submitWithdrawal()">
+    Withdraw
+   </button>
+
+   <p id="withdrawMessage" class="sub"></p>
+  </div>
+ </div>
+</section>
   <!-- PAGE 5: ADMIN PANEL -->
 <section id="admin" class="section">
   <div class="admin-panel">
@@ -340,6 +379,7 @@ async function telegramLogin(){
  try{
   tg.ready();
   tg.expand();
+   adminInit();
 
   const initData=tg.initData;
 
@@ -930,9 +970,6 @@ async function adminChangeStatus(is_active) {
     adminShowError("adminStatusResult", error);
   }
 }
-
-// Admin setup
-adminInit();
 
 </script>
 
