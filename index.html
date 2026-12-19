@@ -288,6 +288,11 @@ nav.admin-visible {
  <button data-page="withdraw" onclick="showTab('withdraw',this)">
   <span>＄</span>Withdraw
  </button>
+  <button id="adminNav" style="display:none"
+ onclick="showTab('admin',this)">
+ <span>⚙️</span>
+ <small>Admin</small>
+</button>
 </nav>
 
 <script>
@@ -654,6 +659,280 @@ async function submitWithdrawal(){
 
 // START APP
 window.addEventListener("load",telegramLogin);
+  
+// ===============================
+// CLICKNEXA ADMIN PANEL
+// ===============================
+
+const ADMIN_API_URL =
+"https://mniljvzgjwtsojxwvtdb.supabase.co/functions/v1/clicknexa-admin";
+
+const ADMIN_TELEGRAM_ID = "9277578823";
+
+function adminEscape(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[c]);
+}
+
+async function adminRequest(action, extra = {}) {
+  const response = await fetch(ADMIN_API_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "apikey": SUPABASE_PUBLIC_KEY
+    },
+    body: JSON.stringify({
+      action,
+      initData: tg.initData,
+      ...extra
+    })
+  });
+
+  const result = await response.json();
+
+  if (!response.ok || result.error || result.success === false) {
+    throw new Error(result.error || result.message || "Admin request failed");
+  }
+
+  return result;
+}
+
+function adminShowError(id, error) {
+  document.getElementById(id).textContent =
+    "خرابی: " + (error.message || error);
+}
+
+// صرف ایڈمن کو Admin بٹن دکھائیں
+function adminInit() {
+  const telegramUser = tg.initDataUnsafe?.user;
+
+  if (!telegramUser ||
+      String(telegramUser.id) !== ADMIN_TELEGRAM_ID) {
+    return;
+  }
+
+  document.getElementById("adminNav").style.display = "block";
+
+  const nav = document.querySelector("nav");
+  if (nav) nav.classList.add("admin-visible");
+}
+
+// Withdraw Requests
+async function adminLoadWithdrawals() {
+  const box = document.getElementById("adminWithdrawals");
+  box.textContent = "Loading...";
+
+  try {
+    const result = await adminRequest("withdrawal_list");
+    const items = result.withdrawals || [];
+
+    if (!items.length) {
+      box.textContent = "کوئی Pending Withdrawal نہیں ہے۔";
+      return;
+    }
+
+    box.innerHTML = items.map(w => `
+      <div class="admin-card">
+        <b>Withdrawal #${adminEscape(w.id)}</b>
+        <p>Amount: Rs ${adminEscape(w.amount)}</p>
+        <p>Method: ${adminEscape(w.method)}</p>
+        <p>Name: ${adminEscape(w.account_name)}</p>
+        <p>Account: ${adminEscape(w.account_number)}</p>
+        <p>User ID: ${adminEscape(w.user_id)}</p>
+        <button onclick="adminReviewWithdrawal(${Number(w.id)},'approve')">Approve</button>
+        <button class="reject" onclick="adminReviewWithdrawal(${Number(w.id)},'reject')">Reject</button>
+      </div>
+    `).join("");
+
+  } catch (error) {
+    adminShowError("adminWithdrawals", error);
+  }
+}
+
+async function adminReviewWithdrawal(id, decision) {
+  if (!confirm("کیا آپ واقعی یہ درخواست " + decision + کرنا چاہتے ہیں؟")) return;
+
+  try {
+    const action = decision === "approve"
+      ? "withdrawal_approve"
+      : "withdrawal_reject";
+
+    const result = await adminRequest(action, {
+      withdrawal_id: id
+    });
+
+    alert(result.message || "درخواست اپ ڈیٹ ہو گئی۔");
+    adminLoadWithdrawals();
+
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+// Task Requests
+async function adminLoadTasks() {
+  const box = document.getElementById("adminTasks");
+  box.textContent = "Loading...";
+
+  try {
+    const result = await adminRequest("task_list");
+    const tasks = result.tasks || [];
+
+    if (!tasks.length) {
+      box.textContent = "کوئی Pending Task نہیں ہے۔";
+      return;
+    }
+
+    box.innerHTML = tasks.map(t => `
+      <div class="admin-card">
+        <b>Task Submission</b>
+        <p>Telegram ID: ${adminEscape(t.telegram_id)}</p>
+        <p>Submission: ${adminEscape(t.id)}</p>
+        ${t.proof_url
+          ? `<a href="${adminEscape(t.proof_url)}" target="_blank">
+              <img src="${adminEscape(t.proof_url)}" alt="Task proof">
+             </a>`
+          : "<p>Screenshot دستیاب نہیں۔</p>"
+        }
+        <button onclick="adminReviewTask('${adminEscape(t.id)}','approve')">Approve</button>
+        <button class="reject" onclick="adminReviewTask('${adminEscape(t.id)}','reject')">Reject</button>
+      </div>
+    `).join("");
+
+  } catch (error) {
+    adminShowError("adminTasks", error);
+  }
+}
+
+async function adminReviewTask(id, decision) {
+  if (!confirm("کیا آپ یہ Task " + decision + کرنا چاہتے ہیں؟")) return;
+
+  try {
+    const action = decision === "approve"
+      ? "task_approve"
+      : "task_reject";
+
+    await adminRequest(action, {
+      submission_id: id
+    });
+
+    alert("Task " + decision + " کی درخواست مکمل ہو گئی۔");
+    adminLoadTasks();
+
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+// Search User
+async function adminSearchUser() {
+  const id = document.getElementById("adminTelegramId").value.trim();
+  const box = document.getElementById("adminUserResult");
+
+  if (!id) {
+    box.textContent = "Telegram ID درج کریں۔";
+    return;
+  }
+
+  box.textContent = "Searching...";
+
+  try {
+    const result = await adminRequest("user_search", {
+      telegram_id: id
+    });
+
+    const u = result.user;
+
+    if (!u) {
+      box.textContent = "User نہیں ملا۔";
+      return;
+    }
+
+    box.innerHTML = `
+      <b>User Found</b>
+      <p>Telegram ID: ${adminEscape(u.telegram_id)}</p>
+      <p>Username: ${adminEscape(u.username || "N/A")}</p>
+      <p>Balance: Rs ${adminEscape(u.balance)}</p>
+      <p>Referrals: ${adminEscape(u.referral_count)}</p>
+      <p>Status: ${u.is_active ? "Active" : "Blocked"}</p>
+    `;
+
+    document.getElementById("adminBalanceId").value = u.telegram_id;
+    document.getElementById("adminStatusId").value = u.telegram_id;
+
+  } catch (error) {
+    adminShowError("adminUserResult", error);
+  }
+}
+
+// Add / Subtract Balance
+async function adminAdjustBalance(operation) {
+  const telegram_id =
+    document.getElementById("adminBalanceId").value.trim();
+
+  const amount =
+    Number(document.getElementById("adminBalanceAmount").value);
+
+  const box = document.getElementById("adminBalanceResult");
+
+  if (!telegram_id || !Number.isFinite(amount) || amount <= 0) {
+    box.textContent = "درست Telegram ID اور رقم درج کریں۔";
+    return;
+  }
+
+  if (!confirm("کیا آپ " + operation + " Rs " + amount + " کرنا چاہتے ہیں؟")) return;
+
+  try {
+    const result = await adminRequest("balance_adjust", {
+      telegram_id,
+      operation,
+      amount
+    });
+
+    box.textContent = JSON.stringify(result.result ?? result);
+    alert("Balance کی درخواست مکمل ہو گئی۔");
+
+  } catch (error) {
+    adminShowError("adminBalanceResult", error);
+  }
+}
+
+// Block / Unblock User
+async function adminChangeStatus(is_active) {
+  const telegram_id =
+    document.getElementById("adminStatusId").value.trim();
+
+  const box = document.getElementById("adminStatusResult");
+
+  if (!telegram_id) {
+    box.textContent = "Telegram ID درج کریں۔";
+    return;
+  }
+
+  if (!confirm(is_active ? "کیا User کو Unblock کرنا ہے؟" : "کیا User کو Block کرنا ہے؟")) return;
+
+  try {
+    const result = await adminRequest("account_status", {
+      telegram_id,
+      is_active
+    });
+
+    box.textContent = JSON.stringify(result.result ?? result);
+    alert("Account status کی درخواست مکمل ہو گئی۔");
+
+  } catch (error) {
+    adminShowError("adminStatusResult", error);
+  }
+}
+
+// Admin setup
+adminInit();
+
 </script>
 
 </body>
