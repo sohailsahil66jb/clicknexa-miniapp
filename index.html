@@ -228,47 +228,48 @@ nav.admin-visible {
 </section>
 
 <!-- PAGE 4: WITHDRAW -->
-<section id="withdraw" class="section">
+  <!-- PAGE 5: ADMIN PANEL -->
+<section id="admin" class="section">
+  <div class="admin-panel">
+    <h2>✦ ClickNexa Admin</h2>
 
- <h3>Withdraw Earnings</h3>
+    <div class="admin-card">
+      <h3>Withdrawal Requests</h3>
+      <button onclick="adminLoadWithdrawals()">Refresh Withdrawals</button>
+      <div id="adminWithdrawals">درخواستیں دیکھنے کے لیے Refresh دبائیں۔</div>
+    </div>
 
- <div class="panel">
-  <b>JazzCash / Easypaisa</b>
+    <div class="admin-card">
+      <h3>Task Screenshot Requests</h3>
+      <button onclick="adminLoadTasks()">Refresh Tasks</button>
+      <div id="adminTasks">درخواستیں دیکھنے کے لیے Refresh دبائیں۔</div>
+    </div>
 
-  <p class="sub">Minimum withdrawal: PKR 100</p>
+    <div class="admin-card">
+      <h3>Search User</h3>
+      <input id="adminTelegramId" placeholder="User Telegram ID">
+      <button onclick="adminSearchUser()">Search User</button>
+      <div id="adminUserResult" class="admin-result"></div>
+    </div>
 
-  <button class="action" onclick="showWithdrawForm()">
-   Open Withdrawal Form
-  </button>
+    <div class="admin-card">
+      <h3>Balance Control</h3>
+      <input id="adminBalanceId" placeholder="User Telegram ID">
+      <input id="adminBalanceAmount" type="number" min="0.01" step="0.01" placeholder="Amount in PKR">
+      <button onclick="adminAdjustBalance('add')">Add Balance</button>
+      <button class="reject" onclick="adminAdjustBalance('subtract')">Subtract Balance</button>
+      <div id="adminBalanceResult" class="admin-result"></div>
+    </div>
 
-  <div id="withdrawForm" class="hidden">
-
-   <div class="notice" id="withdrawNotice"></div>
-
-   <select id="paymentMethod" class="field">
-    <option value="Easypaisa">Easypaisa</option>
-    <option value="JazzCash">JazzCash</option>
-   </select>
-
-   <input id="accountName" class="field"
-    type="text" placeholder="Account Holder Name">
-
-   <input id="accountNumber" class="field"
-    type="tel" placeholder="Mobile Account Number">
-
-   <input id="withdrawAmount" class="field"
-    type="number" min="100" placeholder="Amount (PKR)">
-
-   <button class="action" onclick="submitWithdrawal()">
-    Submit Withdrawal
-   </button>
+    <div class="admin-card">
+      <h3>Block / Unblock User</h3>
+      <input id="adminStatusId" placeholder="User Telegram ID">
+      <button class="reject" onclick="adminChangeStatus(false)">Block User</button>
+      <button onclick="adminChangeStatus(true)">Unblock User</button>
+      <div id="adminStatusResult" class="admin-result"></div>
+    </div>
   </div>
-
-  <p class="sub" id="withdrawMessage"></p>
- </div>
-
 </section>
-
 </main>
 
 <!-- FOUR PAGE BOTTOM NAVIGATION -->
