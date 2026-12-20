@@ -446,61 +446,7 @@ async function telegramLogin(){
    : error.message;
  }
 }
- const status=document.getElementById("loginStatus");
- const message=document.getElementById("loginMessage");
 
- try{
-  tg.ready();
-  tg.expand();
-   adminInit();
-
-  const initData=tg.initData;
-
-  if(!initData){
-   throw new Error("Open ClickNexa from Telegram Mini App.");
-  }
-
-  status.textContent="Logging in...";
-  message.textContent="Verifying your Telegram account...";
-
-  const response=await fetch(FUNCTION_URL,{
-   method:"POST",
-   headers:{
-    "Content-Type":"application/json",
-    "apikey":SUPABASE_PUBLIC_KEY
-   },
-   body:JSON.stringify({initData:initData})
-  });
-
-  const result=await response.json();
-
-  if(!response.ok || !result.success){
-   throw new Error(result.error || result.message || "Login failed");
-  }
-
-  currentUser=result.user;
-
-  document.getElementById("userName").textContent=
-   currentUser.username || "Telegram User";
-
-  document.getElementById("userId").textContent=
-   "Telegram ID: "+currentUser.telegram_id;
-
-  document.getElementById("referralLink").value=
-   "https://t.me/ClickNexaEarnBot?startapp=ref_"+
-   currentUser.telegram_id;
-
-  status.textContent="Logged In ✓";
-  message.textContent="Telegram login successful!";
-
-  await loadDashboard();
-
- }catch(error){
-  console.error(error);
-  status.textContent="Login Failed";
-  message.textContent=error.message;
- }
-}
 
 // API REQUEST
 async function apiRequest(action,extra={}){
