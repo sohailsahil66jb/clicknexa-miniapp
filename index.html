@@ -2,381 +2,461 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ClickNexa</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClickNexa</title>
 
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="https://libtl.com/sdk.js" data-zone="12508146" data-sdk="show_12508146"></script>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://libtl.com/sdk.js" data-zone="12508146" data-sdk="show_12508146"></script>
 
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- color:#fff;
- background:
- radial-gradient(circle at 10% 5%,#48216d 0,transparent 35%),
- radial-gradient(circle at 90% 60%,#291451 0,transparent 35%),
- #100c20;
- min-height:100vh;
-}
-.app{max-width:480px;margin:auto;padding:20px 16px 100px}
-header{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 25px}
-.logo{font-size:27px;font-weight:900;letter-spacing:.5px;color:#f4d48e}
-.logo span{color:#fff}
-.login{
- background:#29203e;border:1px solid #72549b;
- border-radius:30px;padding:10px 12px;
- font-size:11px;color:#e8d8ff;
- max-width:155px;overflow:hidden;text-overflow:ellipsis;
-}
-.eyebrow{font-size:10px;letter-spacing:2px;color:#b7a5d0;margin-bottom:7px}
-.balance-card{
- position:relative;overflow:hidden;
- background:linear-gradient(135deg,#39205d,#211538 65%,#38204f);
- border:1px solid #a17aaf;border-radius:25px;
- padding:23px 20px;margin-bottom:20px;
- box-shadow:0 12px 35px #0007, inset 0 0 25px #b27be31c;
-}
-.balance-card:after{
- content:"";position:absolute;width:180px;height:180px;
- border:1px solid #d9b66c55;border-radius:50%;
- right:-65px;top:-85px;box-shadow:0 0 35px #b98bdf33;
-}
-.balance-label{font-size:13px;color:#d3c4e4}
-.balance-number{font-size:43px;font-weight:900;color:#f5d58f;margin:10px 0}
-.balance-number small{font-size:16px;color:#e8d8b0}
-.balance-bottom{display:flex;justify-content:space-between;align-items:center;
- border-top:1px solid #ffffff20;padding-top:14px;color:#c9bbda;font-size:12px}
-.active{background:#146c48;color:#b9ffda;padding:6px 12px;border-radius:20px}
-.section-title{font-size:18px;font-weight:800;margin:25px 3px 13px}
-.watch-card{
- width:100%;border:0;border-radius:22px;padding:20px;
- background:linear-gradient(110deg,#f8d98f,#d7a94d);
- color:#241631;display:flex;align-items:center;
- justify-content:space-between;text-align:left;
- box-shadow:0 8px 25px #e5b75b35;cursor:pointer;
-}
-.watch-card strong{display:block;font-size:21px;margin-bottom:7px}
-.watch-card small{font-size:13px;color:#51402c}
-.play-icon{
- width:55px;height:55px;border-radius:50%;
- background:#39204f;color:#ffdf9b;
- display:grid;place-items:center;font-size:25px;
- box-shadow:0 0 0 5px #ffffff55;
-}
-.explore-card{
- width:100%;margin-top:19px;padding:19px 17px;
- display:flex;align-items:center;gap:14px;text-align:left;
- border:1px solid #8f69be;border-radius:22px;
- background:linear-gradient(110deg,#492477,#24143d 80%);
- color:white;cursor:pointer;
- box-shadow:0 8px 25px #0005,inset 0 0 20px #b36cff20;
-}
-.explore-icon{
- width:52px;height:52px;border-radius:17px;
- display:grid;place-items:center;font-size:26px;
- background:linear-gradient(145deg,#f6d68d,#bd873e);
- color:#301a43;flex-shrink:0;
-}
-.explore-text{flex:1}
-.explore-text strong{font-size:18px;display:block;margin-bottom:5px}
-.explore-text small{font-size:12px;color:#d3c2e9}
-.arrow{font-size:25px;color:#f5d58f}
-.page{display:none}
-.page.active-page{display:block}
-.page-heading{font-size:25px;font-weight:900;margin:10px 0 6px}
-.page-sub{font-size:13px;color:#b9a9ce;margin-bottom:20px}
-.task-card{
- background:linear-gradient(140deg,#2e2046,#1c1630);
- border:1px solid #57416f;border-radius:18px;
- padding:16px;margin-bottom:12px;
- display:flex;align-items:center;gap:12px;
-}
-.task-icon{
- width:43px;height:43px;border-radius:13px;
- background:#493064;color:#f3d28b;
- display:grid;place-items:center;font-size:20px;flex-shrink:0;
-}
-.task-info{flex:1;min-width:0}
-.task-info strong{display:block;font-size:14px;margin-bottom:5px}
-.task-info small{color:#b9a9ce;font-size:11px}
-.reward{color:#f2d18b;font-size:12px;font-weight:bold;margin-top:5px}
-.task-btn{
- border:0;border-radius:12px;padding:10px 12px;
- background:linear-gradient(120deg,#f4d68f,#c99648);
- color:#251833;font-weight:800;font-size:11px;cursor:pointer;
-}
-.signup-card{
- background:linear-gradient(135deg,#3b245a,#211632);
- border:1px solid #9670b5;border-radius:20px;padding:18px;margin-top:22px;
-}
-.signup-card h3{margin:0 0 8px;color:#f4d48e}
-.signup-card p{font-size:12px;color:#cbbddd;line-height:1.6}
-.primary-btn{
- border:0;border-radius:12px;padding:13px 17px;
- background:linear-gradient(120deg,#f4d68f,#c99648);
- color:#241631;font-weight:800;cursor:pointer;
-}
-.upload{width:100%;margin:10px 0;color:#ddd}
-.back-btn{
- border:1px solid #6e5589;background:#2b2040;color:#eee;
- padding:10px 15px;border-radius:12px;margin:12px 0 18px;cursor:pointer;
-}
-.bottom-nav{
- position:fixed;bottom:0;left:50%;transform:translateX(-50%);
- width:min(480px,100%);padding:12px 8px calc(12px + env(safe-area-inset-bottom));
- background:#171128ee;backdrop-filter:blur(15px);
- border-top:1px solid #6b5084;
- display:flex;justify-content:space-around;z-index:10;
-}
-.nav-item{background:none;border:0;color:#a99bbd;font-size:11px;cursor:pointer}
-.nav-item span{display:block;font-size:20px;margin-bottom:4px}
-.nav-item.selected{color:#f5d58f}
-.notice{
- display:none;margin-top:14px;padding:12px;border-radius:12px;
- background:#302347;color:#e9d9fa;font-size:12px;line-height:1.5;
-}
-</style>
+  <style>
+    *{box-sizing:border-box}
+    :root{
+      --bg:#f4f2f8;
+      --navy:#15172d;
+      --purple:#6751a8;
+      --gold:#e8c987;
+      --white:#fff;
+      --muted:#85869a;
+      --line:#eceaf1;
+    }
+    body{
+      margin:0;
+      font-family:Arial,sans-serif;
+      background:var(--bg);
+      color:var(--navy);
+      padding-bottom:88px;
+    }
+    .app{max-width:480px;margin:auto;min-height:100vh}
+    header{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:19px 18px 14px;
+    }
+    .brand{font-size:20px;font-weight:900;letter-spacing:-.6px}
+    .brand span{color:#a9874b}
+    .account{
+      text-align:right;background:white;border:1px solid var(--line);
+      padding:8px 11px;border-radius:13px;max-width:190px;
+    }
+    .account small{display:block;color:var(--muted);font-size:9px;letter-spacing:1px}
+    .account b{font-size:11px;display:block;margin-top:4px;overflow-wrap:anywhere}
+    .page{display:none;padding:10px 17px 22px}
+    .page.active{display:block}
+    .welcome{font-size:13px;color:var(--muted);margin:8px 0 5px}
+    h2{font-size:23px;margin:0 0 17px;letter-spacing:-.5px}
+    .balance-card{
+      position:relative;overflow:hidden;border-radius:25px;
+      padding:23px 21px;color:white;
+      background:linear-gradient(135deg,#17182f,#37305f 65%,#66509a);
+      box-shadow:0 14px 30px #27204430;
+    }
+    .balance-card:before{
+      content:"";position:absolute;width:180px;height:180px;
+      border-radius:50%;right:-55px;top:-85px;
+      background:#e8c98724;filter:blur(2px);
+    }
+    .balance-card:after{
+      content:"";position:absolute;width:120px;height:120px;
+      border-radius:50%;right:60px;bottom:-95px;background:#a88be52b;
+    }
+    .balance-label{font-size:12px;color:#d5d1e7;position:relative}
+    .balance-number{font-size:37px;font-weight:900;margin:12px 0 5px;position:relative}
+    .coin-caption{font-size:11px;color:#d8d1e9;position:relative}
+    .coin-icon{
+      position:absolute;right:21px;top:22px;width:47px;height:47px;
+      border-radius:50%;display:grid;place-items:center;
+      background:linear-gradient(145deg,#f8e6b6,#c69b4d);
+      color:#4b3820;font-size:24px;box-shadow:0 5px 15px #0003;
+    }
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:15px 0}
+    .stat{
+      background:white;border:1px solid var(--line);border-radius:17px;
+      padding:15px;
+    }
+    .stat small{color:var(--muted);font-size:11px}
+    .stat b{display:block;font-size:22px;margin-top:7px}
+    .primary,.secondary,.plain-button{
+      width:100%;border:0;border-radius:15px;padding:16px;
+      font-size:14px;font-weight:800;cursor:pointer;
+    }
+    .primary{
+      color:#fff;background:linear-gradient(110deg,#55418d,#8067ba);
+      box-shadow:0 8px 18px #59458b30;
+    }
+    .secondary{
+      margin-top:12px;color:#30264c;
+      background:linear-gradient(110deg,#f0dba9,#e8c987);
+      box-shadow:0 8px 18px #c6a45a25;
+    }
+    .plain-button{background:#f0edf7;color:#51417d}
+    .section-title{font-size:17px;font-weight:800;margin:23px 0 12px}
+    .info-card,.task-card,.form-card{
+      background:white;border:1px solid var(--line);
+      padding:16px;border-radius:18px;margin-bottom:12px;
+    }
+    .task-card{display:flex;align-items:center;gap:12px}
+    .task-icon{
+      width:43px;height:43px;display:grid;place-items:center;
+      border-radius:13px;background:#f1edf9;font-size:20px;flex-shrink:0;
+    }
+    .task-info{flex:1;min-width:0}
+    .task-info b{font-size:13px}
+    .task-info small{display:block;color:var(--muted);margin-top:5px;font-size:11px}
+    .reward{font-size:12px;font-weight:800;color:#92703b;white-space:nowrap}
+    .form-card label{font-size:12px;font-weight:700;display:block;margin:13px 0 7px}
+    .form-card input{
+      width:100%;border:1px solid #e8e4ee;border-radius:12px;
+      padding:14px;font-size:14px;outline:none;background:#fbfaff;
+    }
+    .form-card input:focus{border-color:#8b76bd}
+    .muted{font-size:12px;color:var(--muted);line-height:1.6}
+    .notice{
+      background:#f5f0e5;color:#765d32;border-radius:13px;
+      padding:12px;font-size:11px;line-height:1.6;margin:12px 0;
+    }
+    .status{font-size:12px;color:#6d6382;margin-top:12px;line-height:1.5}
+    .ref-box{
+      padding:13px;background:#f7f5fa;border-radius:12px;
+      font-size:12px;overflow-wrap:anywhere;margin:12px 0;
+    }
+    nav{
+      position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+      width:100%;max-width:480px;background:#fff;
+      border-top:1px solid var(--line);display:flex;
+      justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));
+      z-index:10;
+    }
+    nav button{
+      background:none;border:0;color:#9992a9;font-size:10px;
+      display:flex;flex-direction:column;align-items:center;gap:5px;
+      cursor:pointer;min-width:57px;
+    }
+    nav button span{font-size:19px}
+    nav button.active{color:#66509a;font-weight:800}
+    .hidden{display:none!important}
+    .center{text-align:center}
+    .back-link{border:0;background:none;color:#725ca5;padding:8px 0;font-weight:700}
+  </style>
 </head>
 
 <body>
 <div class="app">
 
-<header>
- <div>
-  <div class="logo">Click<span>Nexa</span></div>
-  <div class="eyebrow">PREMIUM REWARDS</div>
- </div>
- <div class="login" id="loginId">Telegram ID: Loading</div>
-</header>
+  <header>
+    <div class="brand">Click<span>Nexa</span></div>
+    <div class="account">
+      <small>TELEGRAM ACCOUNT</small>
+      <b id="headerTelegramId">Connecting...</b>
+    </div>
+  </header>
 
-<!-- HOME PAGE -->
-<section class="page active-page" id="homePage">
+  <main>
 
- <div class="balance-card">
-  <div class="balance-label">TOTAL COIN BALANCE</div>
-  <div class="balance-number"><span id="coinBalance">0</span> <small>COINS</small></div>
-  <div class="balance-bottom">
-   <span>✦ Your rewards balance</span>
-   <span class="active">● Active</span>
-  </div>
- </div>
+    <!-- HOME PAGE -->
+    <section class="page active" id="home">
+      <p class="welcome">Welcome back</p>
+      <h2>Your earning space</h2>
 
- <div class="section-title">Start Earning</div>
+      <div class="balance-card">
+        <div class="coin-icon">✦</div>
+        <div class="balance-label">AVAILABLE COIN BALANCE</div>
+        <div class="balance-number" id="balance">0</div>
+        <div class="coin-caption">ClickNexa Coins</div>
+      </div>
 
- <button class="watch-card" onclick="watchAd('home')">
-  <div>
-   <strong>▶ Watch Video</strong>
-   <small>Earn 100 Coins per verified ad</small>
-  </div>
-  <div class="play-icon">▶</div>
- </button>
+      <div class="stats">
+        <div class="stat">
+          <small>Today's Ads</small>
+          <b id="homeAdCount">0</b>
+        </div>
+        <div class="stat">
+          <small>Referrals</small>
+          <b id="homeRefCount">0</b>
+        </div>
+      </div>
 
- <button class="explore-card" onclick="openTasks()">
-  <div class="explore-icon">✦</div>
-  <div class="explore-text">
-   <strong>More Earn Coins</strong>
-   <small>Complete tasks · Watch ads · Earn rewards</small>
-  </div>
-  <div class="arrow">›</div>
- </button>
+      <button class="primary" onclick="watchAd()">▶ &nbsp; Watch Video</button>
+      <button class="secondary" onclick="showTab('tasks')">Explore More &nbsp; →</button>
 
- <div class="notice" id="homeNotice"></div>
-</section>
+      <p class="status" id="homeMessage">Connect Telegram to access your account.</p>
 
-<!-- TASKS PAGE -->
-<section class="page" id="tasksPage">
- <button class="back-btn" onclick="showPage('homePage')">← Back to Home</button>
- <div class="page-heading">Earn More Coins</div>
- <div class="page-sub">Complete tasks and collect rewards.</div>
+      <span id="userName" class="hidden">User</span>
+      <span id="userId" class="hidden">User ID</span>
+      <p id="loginMessage" class="hidden"></p>
+      <span id="loginStatus" class="hidden"></span>
+    </section>
 
- <div class="balance-card" style="padding:16px">
-  <div class="balance-label">TODAY'S VIDEO PROGRESS</div>
-  <div class="balance-number" style="font-size:28px">
-   <span id="adProgress">0</span><small> / 50 ADS</small>
-  </div>
-  <div class="balance-bottom">
-   <span>Daily shared limit</span>
-   <span style="color:#f4d48e">100 Coins / verified ad</span>
-  </div>
- </div>
+    <!-- ADS PAGE -->
+    <section class="page" id="ads">
+      <p class="welcome">Earn Coins</p>
+      <h2>Watch Videos</h2>
+      <div class="info-card">
+        <b>Watch an advertisement</b>
+        <p class="muted">Complete eligible ads. Rewards are subject to server-side verification.</p>
+        <div class="section-title">100 Coins per verified ad</div>
+        <button class="primary" id="watchButton" onclick="watchAd()">▶ Watch Video</button>
+        <p class="status" id="adMessage"></p>
+      </div>
+      <div class="info-card">
+        <b>Daily progress</b>
+        <p class="muted" id="adProgressText">0 / 50 ads watched</p>
+        <div style="height:8px;background:#eeeaf3;border-radius:10px;overflow:hidden">
+          <div id="adProgress" style="height:100%;width:0%;background:#8268b6"></div>
+        </div>
+      </div>
+    </section>
 
- <div class="section-title">Watch & Earn</div>
- <div id="adTasks"></div>
+    <!-- TASKS PAGE -->
+    <section class="page" id="tasks">
+      <p class="welcome">Discover opportunities</p>
+      <h2>Available Tasks</h2>
 
- <div class="signup-card">
-  <h3>Download & Signup Task</h3>
-  <p>Download the app and complete signup. Submit your screenshot proof. Reward is added only after admin approval.</p>
-  <div class="reward">Reward: 1,000 Coins</div>
-  <button class="primary-btn" style="width:100%;margin-top:13px" onclick="openSignupTask()">
-   Open Signup Task ↗
-  </button>
-  <div id="proofArea" style="display:none">
-   <p>After completing signup, upload your screenshot proof (maximum 5 MB).</p>
-   <input class="upload" type="file" id="proofFile" accept="image/*">
-   <button class="primary-btn" onclick="submitProof()">Submit Proof</button>
-  </div>
-  <div class="notice" id="taskNotice"></div>
- </div>
-</section>
+      <div class="task-card">
+        <div class="task-icon">▶</div>
+        <div class="task-info">
+          <b>Watch Video Ads</b>
+          <small>Earn 100 Coins per verified ad</small>
+        </div>
+        <div class="reward">100 Coins</div>
+      </div>
 
-<!-- SIMPLE PLACEHOLDER PAGES -->
-<section class="page" id="referralPage">
- <div class="page-heading">Referral</div>
- <div class="page-sub">Invite friends and grow your rewards.</div>
- <div class="balance-card">
-  <div class="balance-label">SUCCESSFUL REFERRALS</div>
-  <div class="balance-number">0</div>
- </div>
- <p style="color:#cbbddd;font-size:13px">Your personal referral details will appear here after backend connection.</p>
-</section>
+      <div class="task-card">
+        <div class="task-icon">📲</div>
+        <div class="task-info">
+          <b>Signup & Download</b>
+          <small>Complete signup and submit proof</small>
+        </div>
+        <div class="reward">1,000 Coins</div>
+      </div>
 
-<section class="page" id="walletPage">
- <div class="page-heading">My Wallet</div>
- <div class="page-sub">Your coin balance and withdrawals.</div>
- <div class="balance-card">
-  <div class="balance-label">AVAILABLE COINS</div>
-  <div class="balance-number"><span id="walletBalance">0</span> <small>COINS</small></div>
- </div>
- <p style="color:#cbbddd;font-size:13px">Withdrawal requests will be enabled after connecting the new Supabase backend.</p>
-</section>
+      <div class="info-card">
+        <b>Signup & Download Task</b>
+        <p class="muted">Complete the assigned signup task and submit your screenshot to the official task group for review.</p>
+        <button class="plain-button" onclick="submitTaskProof()">Submit Task Proof</button>
+        <p id="taskMessage" class="status"></p>
+      </div>
 
+      <div class="info-card">
+        <b>Daily task limit</b>
+        <p class="muted">A maximum of 50 eligible ad views per day is intended across the Ads and Tasks sections. The backend must enforce this limit.</p>
+      </div>
+    </section>
+
+    <!-- REFERRAL PAGE -->
+    <section class="page" id="referral">
+      <p class="welcome">Grow your network</p>
+      <h2>Invite Friends</h2>
+      <div class="info-card">
+        <b>Your referral link</b>
+        <p class="muted">Share your personal link with friends.</p>
+        <div class="ref-box" id="referralLink">Telegram login required</div>
+        <button class="primary" onclick="copyReferral()">Copy Referral Link</button>
+        <p class="status" id="refMessage"></p>
+      </div>
+      <div class="stats">
+        <div class="stat"><small>Successful Referrals</small><b id="refCount">0</b></div>
+        <div class="stat"><small>Referral Coins</small><b id="refEarnings">0</b></div>
+      </div>
+      <p class="muted">Referral rewards must be confirmed by the backend. A referral link alone does not guarantee a reward.</p>
+    </section>
+
+    <!-- WALLET PAGE -->
+    <section class="page" id="wallet">
+      <p class="welcome">Your account</p>
+      <h2>Withdraw Coins</h2>
+
+      <div class="balance-card">
+        <div class="balance-label">YOUR AVAILABLE BALANCE</div>
+        <div class="balance-number" id="walletBalance">0</div>
+        <div class="coin-caption">ClickNexa Coins</div>
+      </div>
+
+      <div class="notice">
+        Minimum withdrawal: 10,000 Coins.<br>
+        Payment method: USDT TRC20 only.<br>
+        One withdrawal request per 24 hours, subject to backend enforcement.
+      </div>
+
+      <div class="form-card">
+        <b>USDT TRC20 Withdrawal</b>
+
+        <label for="withdrawName">Your Name</label>
+        <input id="withdrawName" type="text" placeholder="Enter your name">
+
+        <label for="withdrawAmount">Amount (Coins)</label>
+        <input id="withdrawAmount" type="number" min="10000" placeholder="Minimum 10000 Coins">
+
+        <label for="trc20Address">USDT TRC20 Wallet Address</label>
+        <input id="trc20Address" type="text" placeholder="Enter your TRC20 wallet address">
+
+        <div class="notice">
+          Check your TRC20 address carefully. Sending USDT to an incorrect network or address may result in permanent loss.
+        </div>
+
+        <button class="primary" onclick="submitWithdrawal()">Submit Withdrawal Request</button>
+        <p id="withdrawMessage" class="status"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <nav>
+    <button class="active" data-page="home" onclick="showTab('home',this)"><span>⌂</span>Home</button>
+    <button data-page="ads" onclick="showTab('ads',this)"><span>▶</span>Ads</button>
+    <button data-page="tasks" onclick="showTab('tasks',this)"><span>▣</span>Tasks</button>
+    <button data-page="referral" onclick="showTab('referral',this)"><span>♧</span>Refer</button>
+    <button data-page="wallet" onclick="showTab('wallet',this)"><span>◈</span>Wallet</button>
+  </nav>
 </div>
 
-<nav class="bottom-nav">
- <button class="nav-item selected" onclick="showPage('homePage',this)"><span>⌂</span>Home</button>
- <button class="nav-item" onclick="openTasks(this)"><span>✦</span>Tasks</button>
- <button class="nav-item" onclick="showPage('referralPage',this)"><span>♧</span>Referral</button>
- <button class="nav-item" onclick="showPage('walletPage',this)"><span>▣</span>Wallet</button>
-</nav>
-
 <script>
-const tg = window.Telegram?.WebApp;
-if(tg){
- tg.ready();
- tg.expand();
-}
+  const tg = window.Telegram?.WebApp;
+  let currentUser = null;
+  let adRunning = false;
 
-const telegramUser = tg?.initDataUnsafe?.user;
-const telegramId = telegramUser?.id || null;
+  const DAILY_AD_LIMIT = 50;
+  const AD_REWARD = 100;
+  const MIN_WITHDRAWAL = 10000;
 
-document.getElementById("loginId").textContent =
- telegramId ? "ID: " + telegramId : "Telegram Login Required";
+  function showTab(id, button) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    const page = document.getElementById(id);
+    if (page) page.classList.add("active");
 
-let dailyAds = 0;
-let adBusy = false;
-
-function showPage(pageId, button){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active-page"));
- document.getElementById(pageId).classList.add("active-page");
-
- document.querySelectorAll(".nav-item").forEach(n=>n.classList.remove("selected"));
- if(button) button.classList.add("selected");
-
- window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function openTasks(button){
- showPage("tasksPage",button);
-}
-
-function makeAdTasks(){
- const container=document.getElementById("adTasks");
- container.innerHTML="";
- for(let i=1;i<=10;i++){
-  const card=document.createElement("div");
-  card.className="task-card";
-  card.innerHTML=`
-   <div class="task-icon">▶</div>
-   <div class="task-info">
-    <strong>Watch Video #${i}</strong>
-    <small>Watch an advertisement</small>
-    <div class="reward">+100 Coins</div>
-   </div>
-   <button class="task-btn" onclick="watchAd('task')">WATCH</button>
-  `;
-  container.appendChild(card);
- }
-}
-makeAdTasks();
-
-async function watchAd(source){
- if(adBusy) return;
-
- if(!telegramId){
-  alert("Please open ClickNexa inside your Telegram bot.");
-  return;
- }
-
- if(dailyAds>=50){
-  alert("Your daily ad limit has been reached.");
-  return;
- }
-
- adBusy=true;
- const notice=document.getElementById(
-  source==="home" ? "homeNotice" : "taskNotice"
- );
- notice.style.display="block";
- notice.textContent="Preparing your ad. Please wait...";
-
- try{
-  // IMPORTANT:
-  // Connect this action to your NEW Supabase backend.
-  // Backend must reserve a shared daily ad slot and verify
-  // the Monetag postback before crediting any Coins.
-
-  const ymid="cnx_"+telegramId+"_"+Date.now();
-
-  if(typeof window.show_12508146 !== "function"){
-   throw new Error("Ad service is not ready. Please try again later.");
+    document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+    const navButton = button || document.querySelector('nav button[data-page="' + id + '"]');
+    if (navButton) navButton.classList.add("active");
+    window.scrollTo({top:0,behavior:"smooth"});
   }
 
-  await window.show_12508146({ymid});
+  function setMessage(id, message) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = message;
+  }
 
-  notice.textContent=
-   "Ad session finished. Your 100 Coins will be added only after server verification.";
+  async function telegramLogin() {
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
 
- }catch(error){
-  notice.textContent=error.message || "Ad could not be started. Please try again.";
- }finally{
-  adBusy=false;
- }
-}
+    const telegramUser = tg?.initDataUnsafe?.user;
+    const header = document.getElementById("headerTelegramId");
 
-function openSignupTask(){
- window.open("https://s.hifamiapp.com/1/E5vXKxqha","_blank");
- document.getElementById("proofArea").style.display="block";
-}
+    if (!telegramUser) {
+      if (header) header.textContent = "Open inside Telegram";
+      setMessage("homeMessage","Please open ClickNexa from your Telegram bot.");
+      return;
+    }
 
-function submitProof(){
- const file=document.getElementById("proofFile").files[0];
- const notice=document.getElementById("taskNotice");
- notice.style.display="block";
+    currentUser = telegramUser;
+    if (header) header.textContent = "ID: " + telegramUser.id;
 
- if(!file){
-  notice.textContent="Please select your screenshot first.";
-  return;
- }
- if(file.size>5*1024*1024){
-  notice.textContent="Screenshot must be 5 MB or smaller.";
-  return;
- }
+    const name = [telegramUser.first_name,telegramUser.last_name].filter(Boolean).join(" ");
+    const userName = document.getElementById("userName");
+    const userId = document.getElementById("userId");
+    if (userName) userName.textContent = name || "Telegram User";
+    if (userId) userId.textContent = "User ID: " + telegramUser.id;
 
- notice.textContent=
-  "Screenshot selected. Supabase proof-upload backend must be connected before submission can be completed.";
-}
+    setMessage("homeMessage","Telegram account connected. Backend account verification is not configured yet.");
+    setMessage("loginMessage","Telegram connected");
 
-// Set these values from the backend dashboard response after
-// connecting your new Supabase project.
-function updateDashboard(balance,adsToday){
- document.getElementById("coinBalance").textContent=balance;
- document.getElementById("walletBalance").textContent=balance;
- document.getElementById("adProgress").textContent=adsToday;
- dailyAds=adsToday;
-}
+    const referral = "https://t.me/YOUR_BOT_USERNAME?start=" + telegramUser.id;
+    const referralElement = document.getElementById("referralLink");
+    if (referralElement) referralElement.textContent = referral;
+
+    renderDashboard();
+  }
+
+  function renderDashboard() {
+    const balance = 0;
+    const adsToday = 0;
+    const referrals = 0;
+
+    document.getElementById("balance").textContent = balance.toLocaleString();
+    document.getElementById("walletBalance").textContent = balance.toLocaleString();
+    document.getElementById("homeAdCount").textContent = adsToday;
+    document.getElementById("homeRefCount").textContent = referrals;
+    document.getElementById("refCount").textContent = referrals;
+    document.getElementById("refEarnings").textContent = "0";
+
+    document.getElementById("adProgressText").textContent =
+      adsToday + " / " + DAILY_AD_LIMIT + " ads watched";
+    document.getElementById("adProgress").style.width =
+      Math.min(100,adsToday / DAILY_AD_LIMIT * 100) + "%";
+  }
+
+  async function watchAd() {
+    if (!currentUser) {
+      setMessage("adMessage","Please open the app through Telegram first.");
+      return;
+    }
+
+    if (adRunning) return;
+
+    if (typeof window.show_12508146 !== "function") {
+      setMessage("adMessage","Advertisement service is not available. Please try again later.");
+      return;
+    }
+
+    adRunning = true;
+    const buttons = document.querySelectorAll("#watchButton");
+    buttons.forEach(b => { b.disabled = true; b.textContent = "Please wait..."; });
+
+    setMessage("adMessage","Advertisement is starting...");
+
+    try {
+      await window.show_12508146();
+      setMessage("adMessage","Ad flow finished. Coins will be added only after server-side verification.");
+      setMessage("homeMessage","Ad flow finished. Waiting for verified reward.");
+    } catch (error) {
+      setMessage("adMessage","Ad could not be completed. Please try again.");
+    } finally {
+      adRunning = false;
+      buttons.forEach(b => { b.disabled = false; b.textContent = "▶ Watch Video"; });
+    }
+  }
+
+  function submitTaskProof() {
+    setMessage("taskMessage","Task proof submission needs a configured Telegram group or backend. No reward has been credited.");
+  }
+
+  async function copyReferral() {
+    const link = document.getElementById("referralLink").textContent;
+    try {
+      await navigator.clipboard.writeText(link);
+      setMessage("refMessage","Referral link copied.");
+    } catch {
+      setMessage("refMessage","Please copy your referral link manually.");
+    }
+  }
+
+  async function submitWithdrawal() {
+    const name = document.getElementById("withdrawName").value.trim();
+    const amount = Number(document.getElementById("withdrawAmount").value);
+    const address = document.getElementById("trc20Address").value.trim();
+
+    if (!currentUser) {
+      setMessage("withdrawMessage","Please connect your Telegram account first.");
+      return;
+    }
+    if (!name || !amount || !address) {
+      setMessage("withdrawMessage","Please fill in all three fields.");
+      return;
+    }
+    if (!Number.isInteger(amount) || amount < MIN_WITHDRAWAL) {
+      setMessage("withdrawMessage","Minimum withdrawal is 10,000 Coins.");
+      return;
+    }
+    if (!/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(address)) {
+      setMessage("withdrawMessage","Please enter a valid-looking TRC20 wallet address.");
+      return;
+    }
+
+    setMessage("withdrawMessage","Your details are ready, but withdrawal submission is not active until the secure backend is connected. No request or payment has been made.");
+  }
+
+  window.addEventListener("load",telegramLogin);
 </script>
 </body>
 </html>
