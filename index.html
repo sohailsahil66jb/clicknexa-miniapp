@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -79,6 +78,7 @@
       width:100%;border:0;border-radius:15px;padding:16px;
       font-size:14px;font-weight:800;cursor:pointer;
     }
+    .primary:disabled{opacity:.6;cursor:not-allowed}
     .primary{
       color:#fff;background:linear-gradient(110deg,#55418d,#8067ba);
       box-shadow:0 8px 18px #59458b30;
@@ -114,11 +114,76 @@
       background:#f5f0e5;color:#765d32;border-radius:13px;
       padding:12px;font-size:11px;line-height:1.6;margin:12px 0;
     }
+    .notice.alert{background:#fbeaea;color:#8a2f2f;font-weight:700}
     .status{font-size:12px;color:#6d6382;margin-top:12px;line-height:1.5}
     .ref-box{
       padding:13px;background:#f7f5fa;border-radius:12px;
       font-size:12px;overflow-wrap:anywhere;margin:12px 0;
     }
+    .progress-track{height:8px;background:#eeeaf3;border-radius:10px;overflow:hidden;margin-top:8px}
+    .progress-fill{height:100%;width:0%;background:#8268b6;transition:width .4s}
+    .form-card select{
+      width:100%;border:1px solid #e8e4ee;border-radius:12px;
+      padding:14px;font-size:14px;outline:none;background:#fbfaff;color:var(--navy);
+    }
+    .form-card input[readonly]{background:#efecf5;color:#5d5675}
+    .rate-box{
+      margin-top:12px;padding:12px;border-radius:12px;background:#f1edf9;
+      font-size:13px;font-weight:800;color:#51417d;
+    }
+    .w-item{
+      display:flex;justify-content:space-between;align-items:center;gap:10px;
+      padding:13px 0;border-bottom:1px solid var(--line);
+    }
+    .w-item:last-child{border-bottom:0}
+    .w-item b{font-size:13px}
+    .w-item small{display:block;color:var(--muted);font-size:11px;margin-top:4px;overflow-wrap:anywhere}
+    .badge{
+      font-size:11px;font-weight:800;padding:6px 11px;border-radius:20px;white-space:nowrap;
+    }
+    .badge.pending{background:#fff2d6;color:#8a6420}
+    .badge.approved{background:#dff4e3;color:#25693a}
+    .badge.rejected{background:#fbeaea;color:#8a2f2f}
+    header{gap:10px}
+    .brand{flex:1}
+    .lang-btn{
+      border:1px solid var(--line);background:#fff;color:#51417d;font-weight:800;
+      font-size:12px;border-radius:12px;padding:9px 12px;cursor:pointer;
+    }
+    .plain-button:disabled{opacity:.6;cursor:not-allowed}
+    .bonus-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .bonus-row p{margin:5px 0 0}
+    .bonus-btn{width:auto;padding:12px 18px;flex-shrink:0}
+    .act-amt{font-size:13px;font-weight:800;white-space:nowrap}
+    .act-amt.plus{color:#25693a}
+    .act-amt.minus{color:#8a2f2f}
+    .w-item.me{background:#f7f5fa;border-radius:12px;padding-left:10px;padding-right:10px}
+    .overlay{
+      position:fixed;inset:0;z-index:100;background:var(--bg);
+      display:flex;align-items:center;justify-content:center;flex-direction:column;
+      gap:14px;padding:30px;text-align:center;
+    }
+    .gate-box{max-width:340px}
+    .gate-box h2{margin:14px 0 8px}
+    .gate-icon{
+      width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin:auto;
+      background:linear-gradient(145deg,#f8e6b6,#c69b4d);color:#4b3820;font-size:32px;
+    }
+    .spinner{
+      width:34px;height:34px;border-radius:50%;
+      border:4px solid #e3def0;border-top-color:#6751a8;animation:spin .8s linear infinite;
+    }
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @media (prefers-reduced-motion:reduce){.spinner{animation-duration:3s}}
+    .offline{
+      position:fixed;top:0;left:0;right:0;z-index:90;background:#8a2f2f;color:#fff;
+      text-align:center;font-size:12px;font-weight:700;padding:8px;
+    }
+    body.ur{font-family:Arial,"Noto Nastaliq Urdu","Noto Naskh Arabic",Tahoma,sans-serif}
+    body.ur .page{direction:rtl;text-align:right}
+    body.ur .coin-icon{right:auto;left:21px}
+    body.ur input,body.ur select{direction:ltr;text-align:left}
+    body.ur .ref-box{direction:ltr;text-align:left}
     nav{
       position:fixed;bottom:0;left:50%;transform:translateX(-50%);
       width:100%;max-width:480px;background:#fff;
@@ -136,14 +201,52 @@
     .hidden{display:none!important}
     .center{text-align:center}
     .back-link{border:0;background:none;color:#725ca5;padding:8px 0;font-weight:700}
+
+    /* Coin received popup */
+    .coin-toast{
+      position:fixed;left:50%;top:70px;z-index:50;
+      transform:translate(-50%,-14px);opacity:0;pointer-events:none;
+      display:flex;align-items:center;gap:9px;
+      background:#fff;border:1px solid var(--line);border-radius:30px;
+      padding:8px 16px 8px 8px;box-shadow:0 10px 26px #27204438;
+      transition:opacity .25s,transform .25s;
+    }
+    .coin-toast.show{opacity:1;transform:translate(-50%,0)}
+    .coin-toast .c{
+      width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+      background:linear-gradient(145deg,#f8e6b6,#c69b4d);color:#4b3820;font-size:16px;
+    }
+    .coin-toast b{font-size:13px;color:#30264c}
+    @media (prefers-reduced-motion:reduce){.coin-toast{transition:none}}
   </style>
 </head>
 
 <body>
+<div class="coin-toast" id="coinToast" role="status" aria-live="polite">
+  <div class="c">✦</div><b id="coinToastText">Coins received</b>
+</div>
+
+<div class="offline hidden" id="offlineBar">No internet connection</div>
+
+<div class="overlay" id="splash">
+  <div class="spinner"></div>
+  <b>Loading ClickNexa...</b>
+</div>
+
+<div class="overlay hidden" id="gate">
+  <div class="gate-box">
+    <div class="gate-icon">✦</div>
+    <h2>Open in Telegram</h2>
+    <p class="muted">ClickNexa works inside Telegram. Open it from the bot to continue.</p>
+    <button class="primary" onclick="openBot()">Open ClickNexa Bot</button>
+  </div>
+</div>
+
 <div class="app">
 
   <header>
     <div class="brand">Click<span>Nexa</span></div>
+    <button class="lang-btn" id="langBtn" onclick="toggleLang()">اردو</button>
     <div class="account">
       <small>TELEGRAM ACCOUNT</small>
       <b id="headerTelegramId">Connecting...</b>
@@ -175,10 +278,25 @@
         </div>
       </div>
 
-      <button class="primary" onclick="watchAd()">▶ &nbsp; Watch Video</button>
-      <button class="secondary" onclick="showTab('tasks')">Explore More &nbsp; →</button>
+      <div class="info-card">
+        <div class="bonus-row">
+          <div>
+            <b>Daily Bonus</b>
+            <p class="muted" id="bonusInfo">Claim every day. A longer streak gives more coins.</p>
+          </div>
+          <button class="plain-button bonus-btn" id="bonusBtn" onclick="claimBonus()">Claim</button>
+        </div>
+      </div>
+
+      <button class="primary watchBtn" onclick="watchAd()">▶ Watch Video</button>
+      <button class="secondary" onclick="showTab('tasks')">Explore More →</button>
 
       <p class="status" id="homeMessage">Connect Telegram to access your account.</p>
+
+      <div class="info-card" style="margin-top:14px">
+        <b>Coin history</b>
+        <div id="activityList"><p class="muted">No activity yet.</p></div>
+      </div>
 
       <span id="userName" class="hidden">User</span>
       <span id="userId" class="hidden">User ID</span>
@@ -194,15 +312,22 @@
         <b>Watch an advertisement</b>
         <p class="muted">Complete eligible ads. Rewards are subject to server-side verification.</p>
         <div class="section-title">100 Coins per verified ad</div>
-        <button class="primary" id="watchButton" onclick="watchAd()">▶ Watch Video</button>
+        <button class="primary watchBtn" id="watchButton" onclick="watchAd()">▶ Watch Video</button>
         <p class="status" id="adMessage"></p>
       </div>
       <div class="info-card">
         <b>Daily progress</b>
         <p class="muted" id="adProgressText">0 / 50 ads watched</p>
-        <div style="height:8px;background:#eeeaf3;border-radius:10px;overflow:hidden">
-          <div id="adProgress" style="height:100%;width:0%;background:#8268b6"></div>
+        <div class="progress-track">
+          <div class="progress-fill" id="adProgress"></div>
         </div>
+      </div>
+
+      <div class="info-card">
+        <b>Bonus Video Ads</b>
+        <p class="muted">Each video can be watched only once and gives 120 Coins. These do not count toward the 50 daily ads.</p>
+        <div id="oneTimeList"></div>
+        <p class="status" id="oneTimeMessage"></p>
       </div>
     </section>
 
@@ -229,6 +354,15 @@
         <div class="reward">1,000 Coins</div>
       </div>
 
+      <div class="task-card">
+        <div class="task-icon">♧</div>
+        <div class="task-info">
+          <b>Invite Friends</b>
+          <small>Earn 2,000 Coins per referral</small>
+        </div>
+        <div class="reward">2,000 Coins</div>
+      </div>
+
       <div class="info-card">
         <b>Signup & Download Task</b>
         <p class="muted">Complete the assigned signup task and submit your screenshot to the official task group for review.</p>
@@ -247,10 +381,11 @@
       <p class="welcome">Grow your network</p>
       <h2>Invite Friends</h2>
       <div class="info-card">
-        <b>Your referral link</b>
-        <p class="muted">Share your personal link with friends.</p>
+        <b>Earn 2,000 Coins per referral</b>
+        <p class="muted">Share your personal link. You get 2,000 Coins for every friend who joins and is verified.</p>
         <div class="ref-box" id="referralLink">Telegram login required</div>
         <button class="primary" onclick="copyReferral()">Copy Referral Link</button>
+        <button class="secondary" onclick="shareReferral()">Share on Telegram</button>
         <p class="status" id="refMessage"></p>
       </div>
       <div class="stats">
@@ -258,6 +393,28 @@
         <div class="stat"><small>Referral Coins</small><b id="refEarnings">0</b></div>
       </div>
       <p class="muted">Referral rewards must be confirmed by the backend. A referral link alone does not guarantee a reward.</p>
+    </section>
+
+    <!-- RANK PAGE -->
+    <section class="page" id="rank">
+      <p class="welcome">Top earners</p>
+      <h2>Leaderboard</h2>
+
+      <div class="stat" style="margin-bottom:12px">
+        <small>Your total earned</small>
+        <b id="myEarned">0</b>
+      </div>
+
+      <div class="info-card">
+        <div id="rankList"></div>
+      </div>
+      <p class="muted" id="rankNote">Live rankings will appear once the server is connected.</p>
+
+      <div class="info-card" style="margin-top:14px">
+        <b>Recent withdrawals</b>
+        <p class="muted hidden" id="recentNote"></p>
+        <div id="recentList" style="max-height:430px;overflow-y:auto"></div>
+      </div>
     </section>
 
     <!-- WALLET PAGE -->
@@ -271,31 +428,61 @@
         <div class="coin-caption">ClickNexa Coins</div>
       </div>
 
-      <div class="notice">
+      <div class="info-card" style="margin-top:14px">
+        <b>Withdrawal progress</b>
+        <p class="muted" id="withdrawProgressText">0 / 10,000 Coins</p>
+        <div class="progress-track">
+          <div class="progress-fill" id="withdrawProgress"></div>
+        </div>
+      </div>
+
+      <!-- Hidden until the user taps the withdrawal button -->
+      <div class="notice hidden" id="withdrawInfo">
         Minimum withdrawal: 10,000 Coins.<br>
-        Payment method: USDT TRC20 only.<br>
-        One withdrawal request per 24 hours, subject to backend enforcement.
+        Methods: EasyPaisa, JazzCash, USDT TRC20.<br>
+        Only one withdrawal request is allowed every 24 hours.
       </div>
 
       <div class="form-card">
-        <b>USDT TRC20 Withdrawal</b>
+        <b>Withdraw Coins</b>
 
-        <label for="withdrawName">Your Name</label>
-        <input id="withdrawName" type="text" placeholder="Enter your name">
+        <label for="payMethod">Payment Method</label>
+        <select id="payMethod" onchange="onMethodChange()">
+          <option value="easypaisa">EasyPaisa</option>
+          <option value="jazzcash">JazzCash</option>
+          <option value="usdt">USDT TRC20</option>
+        </select>
+
+        <label for="withdrawName" id="nameLabel">Account Holder Name</label>
+        <input id="withdrawName" type="text" placeholder="Name on your account">
 
         <label for="withdrawAmount">Amount (Coins)</label>
-        <input id="withdrawAmount" type="number" min="10000" placeholder="Minimum 10000 Coins">
+        <input id="withdrawAmount" type="number" min="10000" placeholder="Minimum 10000 Coins" oninput="updatePkr()">
+        <div class="rate-box hidden" id="pkrBox">You will receive: Rs 0</div>
 
-        <label for="trc20Address">USDT TRC20 Wallet Address</label>
-        <input id="trc20Address" type="text" placeholder="Enter your TRC20 wallet address">
+        <label for="accountNumber" id="numberLabel">EasyPaisa Number</label>
+        <input id="accountNumber" type="tel" placeholder="03XXXXXXXXX">
+        <p class="muted" id="numberHint">Enter your own number. After your first request it is locked to your account.</p>
 
-        <div class="notice">
+        <div class="notice hidden" id="usdtWarning">
           Check your TRC20 address carefully. Sending USDT to an incorrect network or address may result in permanent loss.
+        </div>
+
+        <!-- Hidden until the coin limit is reached and the user taps Withdraw -->
+        <div class="notice alert hidden" id="refRequirement">
+          2 successful referrals are required before your first withdrawal.
+          <span id="refRequirementCount"></span>
         </div>
 
         <button class="primary" onclick="submitWithdrawal()">Submit Withdrawal Request</button>
         <p id="withdrawMessage" class="status"></p>
       </div>
+
+      <div class="info-card">
+        <b>Withdrawal status</b>
+        <div id="withdrawList"><p class="muted">No withdrawal requests yet.</p></div>
+      </div>
+
     </section>
 
   </main>
@@ -305,6 +492,7 @@
     <button data-page="ads" onclick="showTab('ads',this)"><span>▶</span>Ads</button>
     <button data-page="tasks" onclick="showTab('tasks',this)"><span>▣</span>Tasks</button>
     <button data-page="referral" onclick="showTab('referral',this)"><span>♧</span>Refer</button>
+    <button data-page="rank" onclick="showTab('rank',this)"><span>★</span>Rank</button>
     <button data-page="wallet" onclick="showTab('wallet',this)"><span>◈</span>Wallet</button>
   </nav>
 </div>
@@ -313,10 +501,54 @@
   const tg = window.Telegram?.WebApp;
   let currentUser = null;
   let adRunning = false;
+  let toastTimer = null;
 
   const DAILY_AD_LIMIT = 50;
   const AD_REWARD = 100;
+  const REFERRAL_REWARD = 2000;
   const MIN_WITHDRAWAL = 10000;
+
+  // Bonus videos: har video sirf ek baar, 120 coins, 50 daily ads mein shamil nahi.
+  // Har video ka apna link yahan "url" mein lagayein.
+  const ONE_TIME_WATCH_SECONDS = 15;  // link kholne ke baad itni der intezar
+  const ONE_TIME_ADS = [
+    { id: 1, reward: 120, url: "" },  // <-- video 1 ka link
+    { id: 2, reward: 120, url: "" },  // <-- video 2 ka link
+    { id: 3, reward: 120, url: "" },  // <-- video 3 ka link
+    { id: 4, reward: 120, url: "" },  // <-- video 4 ka link
+    { id: 5, reward: 120, url: "" }   // <-- video 5 ka link
+  ];
+  const oneTimeRunning = {};          // id -> seconds left (-1 = checking)
+  const COINS_PER_BLOCK = 10000;   // 10,000 coins = Rs 30
+  const PKR_PER_BLOCK = 30;
+  const WITHDRAW_COOLDOWN_MS = 24 * 60 * 60 * 1000;
+  const REQUIRED_REFERRALS = 2;
+  const BOT_USERNAME = "YOUR_BOT_USERNAME"; // <-- apne bot ka username likhein
+  const POST_AD_DELAY_MS = 3000;            // ad ke baad 3 second delay
+  const TOAST_VISIBLE_MS = 1600;            // icon kitni der nazar aaye
+
+  /*
+    IMPORTANT: Neeche ka state abhi sirf is phone ke browser mein save hota hai (demo).
+    Asli coins, referrals aur withdrawals ke liye server/backend lazmi hai.
+    Backend ready hone par loadState/saveState ko API calls se badal dein.
+  */
+  let state = { balance: 0, adsToday: 0, adsDate: "", referrals: 0, withdrawals: [], lockedMobile: "", lockedWallet: "", totalEarned: 0, transactions: [], lastBonusDate: "", streak: 0, oneTimeAds: {} };
+  let leaderboardData = []; // backend se: [{id, name, coins}]
+  const PREVIEW = new URLSearchParams(location.search).has("preview"); // design test: ?preview=1
+
+  function todayKey() { return new Date().toISOString().slice(0, 10); }
+  function storageKey() { return "clicknexa_" + (currentUser ? currentUser.id : "guest"); }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(storageKey());
+      if (raw) state = Object.assign(state, JSON.parse(raw));
+    } catch (e) {}
+    if (state.adsDate !== todayKey()) { state.adsDate = todayKey(); state.adsToday = 0; }
+  }
+  function saveState() {
+    try { localStorage.setItem(storageKey(), JSON.stringify(state)); } catch (e) {}
+  }
 
   function showTab(id, button) {
     document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
@@ -331,7 +563,21 @@
 
   function setMessage(id, message) {
     const el = document.getElementById(id);
-    if (el) el.textContent = message;
+    if (!el) return;
+    el.dataset.en = message;
+    el.textContent = tr(message);
+  }
+
+  function haptic(type) {
+    try { tg?.HapticFeedback?.notificationOccurred(type); } catch (e) {}
+  }
+
+  function showCoinToast(text) {
+    const toast = document.getElementById("coinToast");
+    document.getElementById("coinToastText").textContent = tr(text);
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), TOAST_VISIBLE_MS);
   }
 
   async function telegramLogin() {
@@ -340,12 +586,15 @@
       tg.expand();
     }
 
-    const telegramUser = tg?.initDataUnsafe?.user;
+    let telegramUser = tg?.initDataUnsafe?.user;
+    if (!telegramUser && PREVIEW) telegramUser = { id: "preview", first_name: "Preview" };
     const header = document.getElementById("headerTelegramId");
 
     if (!telegramUser) {
-      if (header) header.textContent = "Open inside Telegram";
+      setMessage("headerTelegramId","Open inside Telegram");
       setMessage("homeMessage","Please open ClickNexa from your Telegram bot.");
+      document.getElementById("gate").classList.remove("hidden");
+      hideSplash();
       return;
     }
 
@@ -361,38 +610,156 @@
     setMessage("homeMessage","Telegram account connected. Backend account verification is not configured yet.");
     setMessage("loginMessage","Telegram connected");
 
-    const referral = "https://t.me/YOUR_BOT_USERNAME?start=" + telegramUser.id;
+    const referral = "https://t.me/" + BOT_USERNAME + "?start=" + telegramUser.id;
     const referralElement = document.getElementById("referralLink");
     if (referralElement) referralElement.textContent = referral;
 
+    loadState();
     renderDashboard();
+    hideSplash();
   }
 
   function renderDashboard() {
-    const balance = 0;
-    const adsToday = 0;
-    const referrals = 0;
+    const balance = state.balance;
+    const adsToday = state.adsToday;
+    const referrals = state.referrals;
+    const refCoins = referrals * REFERRAL_REWARD;
 
     document.getElementById("balance").textContent = balance.toLocaleString();
     document.getElementById("walletBalance").textContent = balance.toLocaleString();
     document.getElementById("homeAdCount").textContent = adsToday;
     document.getElementById("homeRefCount").textContent = referrals;
     document.getElementById("refCount").textContent = referrals;
-    document.getElementById("refEarnings").textContent = "0";
+    document.getElementById("refEarnings").textContent = refCoins.toLocaleString();
 
-    document.getElementById("adProgressText").textContent =
-      adsToday + " / " + DAILY_AD_LIMIT + " ads watched";
+    setMessage("adProgressText", adsToday + " / " + DAILY_AD_LIMIT + " ads watched");
     document.getElementById("adProgress").style.width =
       Math.min(100,adsToday / DAILY_AD_LIMIT * 100) + "%";
+
+    setMessage("withdrawProgressText", balance.toLocaleString() + " / " + MIN_WITHDRAWAL.toLocaleString() + " Coins");
+    document.getElementById("withdrawProgress").style.width =
+      Math.min(100,balance / MIN_WITHDRAWAL * 100) + "%";
+
+    renderWithdrawals();
+    onMethodChange(true);
+    renderBonus();
+    renderActivity();
+    renderRank();
+    renderOneTimeAds();
+    renderRecent();
+  }
+
+  function coinsToPkr(coins) {
+    return coins * PKR_PER_BLOCK / COINS_PER_BLOCK;
+  }
+  function formatPkr(v) {
+    return "Rs " + v.toLocaleString(undefined, { maximumFractionDigits: 2 });
+  }
+
+  function updatePkr() {
+    const coins = Number(document.getElementById("withdrawAmount").value) || 0;
+    const box = document.getElementById("pkrBox");
+    setMessage("pkrBox", "You will receive: " + formatPkr(coinsToPkr(coins)));
+    // Rupees sirf tab dikhayen jab user amount type kare
+    box.classList.toggle("hidden", coins <= 0);
+  }
+
+  function onMethodChange(keepValues) {
+    const method = document.getElementById("payMethod").value;
+    const input = document.getElementById("accountNumber");
+    const label = document.getElementById("numberLabel");
+    const hint = document.getElementById("numberHint");
+    const usdt = method === "usdt";
+    const locked = usdt ? state.lockedWallet : state.lockedMobile;
+
+    setMessage("numberLabel", usdt ? "USDT TRC20 Wallet Address"
+      : (method === "easypaisa" ? "EasyPaisa Number" : "JazzCash Number"));
+    input.placeholder = usdt ? tr("Enter your TRC20 wallet address") : "03XXXXXXXXX";
+    input.type = usdt ? "text" : "tel";
+    document.getElementById("usdtWarning").classList.toggle("hidden", !usdt);
+
+    if (locked) {
+      input.value = locked;
+      input.readOnly = true;
+      setMessage("numberHint", "This " + (usdt ? "address" : "number") + " is locked to your account. Withdrawals can only go here.");
+    } else {
+      if (!keepValues) input.value = "";
+      input.readOnly = false;
+      setMessage("numberHint", "Enter your own " + (usdt ? "address" : "number") + ". After your first request it is locked to your account.");
+    }
+  }
+
+  function methodName(m) {
+    return m === "easypaisa" ? "EasyPaisa" : (m === "jazzcash" ? "JazzCash" : "USDT TRC20");
+  }
+
+  function renderWithdrawals() {
+    const box = document.getElementById("withdrawList");
+    const list = state.withdrawals || [];
+    if (!list.length) {
+      box.innerHTML = '<p class="muted">No withdrawal requests yet.</p>';
+      return;
+    }
+    box.innerHTML = "";
+    list.slice().reverse().forEach(w => {
+      const row = document.createElement("div");
+      row.className = "w-item";
+      const info = document.createElement("div");
+      const t = document.createElement("b");
+      t.textContent = formatPkr(w.pkr) + " (" + w.coins.toLocaleString() + " " + tr("Coins") + ")";
+      const d = document.createElement("small");
+      d.textContent = methodName(w.method) + " • " + w.name + " • " + w.number + " • " + new Date(w.time).toLocaleString();
+      info.appendChild(t); info.appendChild(d);
+      const badge = document.createElement("span");
+      badge.className = "badge " + w.status;
+      badge.textContent = tr(w.status === "approved" ? "Approved" : (w.status === "rejected" ? "Rejected" : "Pending"));
+      row.appendChild(info); row.appendChild(badge);
+      box.appendChild(row);
+    });
+  }
+
+  /*
+    Status sirf admin/backend badal sakta hai. Backend ready hone par server se
+    withdrawals ki list lein aur status "pending" / "approved" / "rejected" dikhayein.
+    Test ke liye console mein: setWithdrawalStatus(<id>, "approved")
+  */
+  function setWithdrawalStatus(id, status) {
+    const w = state.withdrawals.find(x => x.id === id);
+    if (!w) return;
+    w.status = status;
+    if (status === "rejected") { state.balance += w.coins; logTx(w.coins, "Withdrawal refunded"); } // coins wapas
+    saveState();
+    renderDashboard();
+  }
+
+  function setWatchButtons(disabled, label) {
+    document.querySelectorAll(".watchBtn").forEach(b => {
+      b.disabled = disabled;
+      b.textContent = tr(label);
+    });
   }
 
   async function watchAd() {
     if (!currentUser) {
       setMessage("adMessage","Please open the app through Telegram first.");
+      setMessage("homeMessage","Please open the app through Telegram first.");
       return;
     }
 
     if (adRunning) return;
+
+    if (!navigator.onLine) {
+      setMessage("adMessage","No internet connection");
+      return;
+    }
+
+    if (state.adsDate !== todayKey()) { state.adsDate = todayKey(); state.adsToday = 0; }
+    if (state.adsToday >= DAILY_AD_LIMIT) {
+      const msg = "Daily limit reached (" + DAILY_AD_LIMIT + " ads). Come back tomorrow.";
+      setMessage("adMessage", msg);
+      setMessage("homeMessage", msg);
+      return;
+    }
 
     if (typeof window.show_12508146 !== "function") {
       setMessage("adMessage","Advertisement service is not available. Please try again later.");
@@ -400,20 +767,31 @@
     }
 
     adRunning = true;
-    const buttons = document.querySelectorAll("#watchButton");
-    buttons.forEach(b => { b.disabled = true; b.textContent = "Please wait..."; });
-
+    setWatchButtons(true, "Please wait...");
     setMessage("adMessage","Advertisement is starting...");
 
     try {
       await window.show_12508146();
-      setMessage("adMessage","Ad flow finished. Coins will be added only after server-side verification.");
-      setMessage("homeMessage","Ad flow finished. Waiting for verified reward.");
+
+      // Ad ke baad 3 second ka delay, phir coin received icon
+      setMessage("adMessage","Checking your reward...");
+      setMessage("homeMessage","Checking your reward...");
+      await new Promise(r => setTimeout(r, POST_AD_DELAY_MS));
+
+      // TODO (backend): yahan server se verified reward lein, local credit na karein.
+      state.adsToday += 1;
+      addCoins(AD_REWARD, "Watched a video ad");
+      renderDashboard();
+
+      showCoinToast("+" + AD_REWARD + " Coins received");
+      haptic("success");
+      setMessage("adMessage","+" + AD_REWARD + " Coins added.");
+      setMessage("homeMessage","+" + AD_REWARD + " Coins added.");
     } catch (error) {
       setMessage("adMessage","Ad could not be completed. Please try again.");
     } finally {
       adRunning = false;
-      buttons.forEach(b => { b.disabled = false; b.textContent = "▶ Watch Video"; });
+      setWatchButtons(false, "▶ Watch Video");
     }
   }
 
@@ -423,40 +801,592 @@
 
   async function copyReferral() {
     const link = document.getElementById("referralLink").textContent;
+    if (!currentUser) {
+      setMessage("refMessage","Please open the app through Telegram first.");
+      return;
+    }
     try {
       await navigator.clipboard.writeText(link);
       setMessage("refMessage","Referral link copied.");
+      haptic("success");
     } catch {
       setMessage("refMessage","Please copy your referral link manually.");
     }
   }
 
+  function shareReferral() {
+    if (!currentUser) {
+      setMessage("refMessage","Please open the app through Telegram first.");
+      return;
+    }
+    const link = document.getElementById("referralLink").textContent;
+    const text = "Join ClickNexa and earn coins by watching videos!";
+    const shareUrl = "https://t.me/share/url?url=" + encodeURIComponent(link) + "&text=" + encodeURIComponent(text);
+    if (tg?.openTelegramLink) tg.openTelegramLink(shareUrl);
+    else window.open(shareUrl, "_blank");
+  }
+
+  function normalizeMobile(v) {
+    let n = String(v).replace(/[\s-]/g, "");
+    if (n.startsWith("+92")) n = "0" + n.slice(3);
+    else if (n.startsWith("92") && n.length === 12) n = "0" + n.slice(2);
+    return n;
+  }
+
   async function submitWithdrawal() {
+    const method = document.getElementById("payMethod").value;
+    const usdt = method === "usdt";
     const name = document.getElementById("withdrawName").value.trim();
     const amount = Number(document.getElementById("withdrawAmount").value);
-    const address = document.getElementById("trc20Address").value.trim();
+    let number = document.getElementById("accountNumber").value.trim();
+    const requirement = document.getElementById("refRequirement");
+
+    // Withdraw click hone par rate aur rules wali lines samne aayen
+    document.getElementById("withdrawInfo").classList.remove("hidden");
+    updatePkr();
+
+    requirement.classList.add("hidden");
 
     if (!currentUser) {
       setMessage("withdrawMessage","Please connect your Telegram account first.");
       return;
     }
-    if (!name || !amount || !address) {
-      setMessage("withdrawMessage","Please fill in all three fields.");
+
+    if (state.balance < MIN_WITHDRAWAL) {
+      setMessage("withdrawMessage","You need at least " + MIN_WITHDRAWAL.toLocaleString() + " Coins to withdraw. Your balance: " + state.balance.toLocaleString() + ".");
       return;
     }
-    if (!Number.isInteger(amount) || amount < MIN_WITHDRAWAL) {
+
+    if (state.referrals < REQUIRED_REFERRALS) {
+      setMessage("refRequirementCount", "Your referrals: " + state.referrals + " / " + REQUIRED_REFERRALS + ".");
+      requirement.classList.remove("hidden");
+      setMessage("withdrawMessage","");
+      haptic("error");
+      return;
+    }
+
+    // 24 ghante mein sirf aik request (rejected request ginti nahi hoti)
+    const last = (state.withdrawals || []).filter(w => w.status !== "rejected").slice(-1)[0];
+    if (last && Date.now() - last.time < WITHDRAW_COOLDOWN_MS) {
+      const left = WITHDRAW_COOLDOWN_MS - (Date.now() - last.time);
+      const h = Math.floor(left / 3600000);
+      const m = Math.ceil((left % 3600000) / 60000);
+      setMessage("withdrawMessage","Only one withdrawal every 24 hours. Try again in " + h + "h " + m + "m.");
+      return;
+    }
+
+    if (name.length < 3) {
+      setMessage("withdrawMessage","Please enter the account holder name.");
+      return;
+    }
+    if (!amount || !Number.isInteger(amount) || amount < MIN_WITHDRAWAL) {
       setMessage("withdrawMessage","Minimum withdrawal is 10,000 Coins.");
       return;
     }
-    if (!/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(address)) {
-      setMessage("withdrawMessage","Please enter a valid-looking TRC20 wallet address.");
+    if (amount > state.balance) {
+      setMessage("withdrawMessage","Amount is higher than your balance.");
       return;
     }
 
-    setMessage("withdrawMessage","Your details are ready, but withdrawal submission is not active until the secure backend is connected. No request or payment has been made.");
+    if (usdt) {
+      if (state.lockedWallet) number = state.lockedWallet;
+      if (!/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(number)) {
+        setMessage("withdrawMessage","Please enter a valid TRC20 wallet address.");
+        return;
+      }
+    } else {
+      number = state.lockedMobile || normalizeMobile(number);
+      if (!/^03\d{9}$/.test(number)) {
+        setMessage("withdrawMessage","Enter a valid mobile number like 03XXXXXXXXX.");
+        return;
+      }
+    }
+
+    // TODO (backend): yeh request server par bhejein. Abhi sirf is device mein save hoti hai.
+    const request = {
+      id: Date.now(),
+      time: Date.now(),
+      method: method,
+      name: name,
+      number: number,
+      coins: amount,
+      pkr: coinsToPkr(amount),
+      status: "pending"
+    };
+    state.withdrawals.push(request);
+    state.balance -= amount;
+    logTx(-amount, "Withdrawal request");
+    if (usdt) state.lockedWallet = number; else state.lockedMobile = number;
+    saveState();
+
+    document.getElementById("withdrawAmount").value = "";
+    updatePkr();
+    renderDashboard();
+    haptic("success");
+    setMessage("withdrawMessage","Request submitted: " + formatPkr(request.pkr) + " via " + methodName(method) + ". Status: Pending.");
   }
 
-  window.addEventListener("load",telegramLogin);
+  /* ---------- Splash / gate / offline ---------- */
+  function hideSplash() {
+    setTimeout(() => document.getElementById("splash").classList.add("hidden"), 400);
+  }
+  function openBot() {
+    const url = "https://t.me/" + BOT_USERNAME;
+    if (tg?.openTelegramLink) tg.openTelegramLink(url);
+    else window.open(url, "_blank");
+  }
+  function updateOnline() {
+    document.getElementById("offlineBar").classList.toggle("hidden", navigator.onLine);
+  }
+  window.addEventListener("online", updateOnline);
+  setInterval(function () { renderRecent(); }, 60000); // "min ago" har minute update
+  window.addEventListener("offline", updateOnline);
+
+  /* ---------- Coins, history ---------- */
+  function logTx(amount, label) {
+    state.transactions.push({ time: Date.now(), amount: amount, label: label });
+    if (state.transactions.length > 50) state.transactions = state.transactions.slice(-50);
+  }
+  function addCoins(amount, label) {
+    state.balance += amount;
+    state.totalEarned += amount;
+    logTx(amount, label);
+    saveState();
+  }
+
+  function renderActivity() {
+    const box = document.getElementById("activityList");
+    const list = state.transactions.slice(-10).reverse();
+    box.innerHTML = "";
+    if (!list.length) {
+      const p = document.createElement("p");
+      p.className = "muted";
+      p.textContent = tr("No activity yet.");
+      box.appendChild(p);
+      return;
+    }
+    list.forEach(t => {
+      const row = document.createElement("div");
+      row.className = "w-item";
+      const info = document.createElement("div");
+      const b = document.createElement("b");
+      b.textContent = tr(t.label);
+      const d = document.createElement("small");
+      d.textContent = new Date(t.time).toLocaleString();
+      info.appendChild(b); info.appendChild(d);
+      const amt = document.createElement("span");
+      amt.className = "act-amt " + (t.amount >= 0 ? "plus" : "minus");
+      amt.textContent = (t.amount >= 0 ? "+" : "") + t.amount.toLocaleString();
+      row.appendChild(info); row.appendChild(amt);
+      box.appendChild(row);
+    });
+  }
+
+  /* ---------- Bonus videos (one time, 120 coins) ---------- */
+  function renderOneTimeAds() {
+    const box = document.getElementById("oneTimeList");
+    if (!box) return;
+    box.innerHTML = "";
+    ONE_TIME_ADS.forEach(ad => {
+      const done = !!state.oneTimeAds[ad.id];
+      const left = oneTimeRunning[ad.id];
+      const row = document.createElement("div");
+      row.className = "w-item";
+      const info = document.createElement("div");
+      const t = document.createElement("b");
+      t.textContent = tr("Video") + " " + ad.id;
+      const d = document.createElement("small");
+      d.textContent = ad.reward + " " + tr("Coins");
+      info.appendChild(t); info.appendChild(d);
+      const btn = document.createElement("button");
+      btn.className = "plain-button bonus-btn";
+      if (done) { btn.textContent = "✓ " + tr("Watched"); btn.disabled = true; }
+      else if (left === -1) { btn.textContent = tr("Checking..."); btn.disabled = true; }
+      else if (left > 0) { btn.textContent = tr("Wait " + left + "s"); btn.disabled = true; }
+      else { btn.textContent = tr("Watch"); btn.onclick = () => watchOneTimeAd(ad.id); }
+      row.appendChild(info); row.appendChild(btn);
+      box.appendChild(row);
+    });
+  }
+
+  async function watchOneTimeAd(id) {
+    const ad = ONE_TIME_ADS.find(a => a.id === id);
+    if (!ad) return;
+    if (!currentUser) {
+      setMessage("oneTimeMessage","Please open the app through Telegram first.");
+      return;
+    }
+    if (state.oneTimeAds[id] || oneTimeRunning[id] !== undefined) return;
+    if (!navigator.onLine) {
+      setMessage("oneTimeMessage","No internet connection");
+      return;
+    }
+    if (!ad.url && !PREVIEW) {
+      setMessage("oneTimeMessage","This video link is not set yet.");
+      return;
+    }
+    setMessage("oneTimeMessage","");
+
+    if (ad.url) {
+      if (tg?.openLink) tg.openLink(ad.url);
+      else window.open(ad.url, "_blank");
+    }
+
+    for (let left = ONE_TIME_WATCH_SECONDS; left > 0; left--) {
+      oneTimeRunning[id] = left;
+      renderOneTimeAds();
+      await new Promise(r => setTimeout(r, 1000));
+    }
+    oneTimeRunning[id] = -1;
+    renderOneTimeAds();
+    await new Promise(r => setTimeout(r, POST_AD_DELAY_MS));
+
+    // TODO (backend): yahan server se verify karwa kar reward dein (sirf ek baar).
+    delete oneTimeRunning[id];
+    state.oneTimeAds[id] = true;
+    addCoins(ad.reward, "One-time video ad");
+    renderDashboard();
+    showCoinToast("+" + ad.reward + " Coins received");
+    haptic("success");
+  }
+
+  /* ---------- Daily bonus ---------- */
+  function bonusAmount(streak) { return 100 + (Math.min(streak, 7) - 1) * 50; }
+  function yesterdayKey() { return new Date(Date.now() - 864e5).toISOString().slice(0, 10); }
+  function bonusStatus() {
+    if (state.lastBonusDate === todayKey()) return { claimed: true, streak: state.streak };
+    const next = state.lastBonusDate === yesterdayKey() ? state.streak + 1 : 1;
+    return { claimed: false, streak: next, amount: bonusAmount(next) };
+  }
+  function renderBonus() {
+    const b = bonusStatus();
+    const btn = document.getElementById("bonusBtn");
+    if (b.claimed) {
+      setMessage("bonusInfo", "Claimed today (day " + b.streak + "). Come back tomorrow.");
+      setMessage("bonusBtn", "Claimed");
+      btn.disabled = true;
+    } else {
+      setMessage("bonusInfo", "Day " + b.streak + " • Today: +" + b.amount + " Coins");
+      setMessage("bonusBtn", "Claim");
+      btn.disabled = false;
+    }
+  }
+  function claimBonus() {
+    if (!currentUser) {
+      setMessage("homeMessage","Please open the app through Telegram first.");
+      return;
+    }
+    const b = bonusStatus();
+    if (b.claimed) return;
+    // TODO (backend): bonus server se claim karwayen.
+    state.streak = b.streak;
+    state.lastBonusDate = todayKey();
+    addCoins(b.amount, "Daily bonus");
+    renderDashboard();
+    showCoinToast("+" + b.amount + " Coins received");
+    haptic("success");
+  }
+
+  /* ---------- Recent withdrawals (real data from backend) ---------- */
+  // Backend se: setRecentWithdrawals([{name, handle, method, number, coins, time}], false)
+  // time = milliseconds timestamp. Naam, handle aur number yahan khud chhupa diye jate hain.
+  let recentData = [];
+  let recentIsDemo = false;
+
+  function setRecentWithdrawals(list, isDemo) {
+    recentData = Array.isArray(list) ? list : [];
+    recentIsDemo = !!isDemo;
+    renderRecent();
+  }
+  function maskName(n) {
+    n = String(n || "");
+    return n.length <= 2 ? n + "***" : n.slice(0, 2) + "***";
+  }
+  function maskHandle(h) {
+    h = String(h || "").replace(/^@/, "");
+    return h ? "@" + (h.length <= 2 ? h : h.slice(0, 2)) + "***" : "";
+  }
+  function maskNumber(n, method) {
+    n = String(n || "");
+    if (method === "usdt") return n.slice(0, 4) + "..." + n.slice(-4);
+    return n.slice(0, 4) + "****" + n.slice(-3);
+  }
+  function timeAgo(ts) {
+    const m = Math.max(0, Math.floor((Date.now() - ts) / 60000));
+    if (m < 1) return "Just now";
+    if (m < 60) return m + " min ago";
+    return Math.floor(m / 60) + " h ago";
+  }
+  function renderRecent() {
+    const box = document.getElementById("recentList");
+    if (!box) return;
+    const note = document.getElementById("recentNote");
+    note.classList.toggle("hidden", !recentIsDemo);
+    if (recentIsDemo) setMessage("recentNote", "Demo data: sample list for preview only.");
+    box.innerHTML = "";
+    if (!recentData.length) {
+      const p = document.createElement("p");
+      p.className = "muted";
+      p.textContent = tr("No withdrawals to show yet. Real payouts will appear here once the server is connected.");
+      box.appendChild(p);
+      return;
+    }
+    recentData.forEach(w => {
+      const row = document.createElement("div");
+      row.className = "w-item";
+      const info = document.createElement("div");
+      const t = document.createElement("b");
+      t.textContent = maskName(w.name) + "  " + maskHandle(w.handle);
+      const d = document.createElement("small");
+      d.textContent = methodName(w.method) + " • " + maskNumber(w.number, w.method) + " • " + tr(timeAgo(w.time));
+      info.appendChild(t); info.appendChild(d);
+      const right = document.createElement("div");
+      right.style.textAlign = "right";
+      const a = document.createElement("span");
+      a.className = "act-amt plus";
+      a.textContent = formatPkr(coinsToPkr(w.coins));
+      const c = document.createElement("small");
+      c.style.display = "block"; c.style.color = "var(--muted)"; c.style.fontSize = "11px"; c.style.marginTop = "4px";
+      c.textContent = w.coins.toLocaleString() + " " + tr("Coins") + " • " + tr("Paid");
+      right.appendChild(a); right.appendChild(c);
+      row.appendChild(info); row.appendChild(right);
+      box.appendChild(row);
+    });
+  }
+
+  /* ---------- Leaderboard ---------- */
+  // Backend ready hone par: setLeaderboard([{id:123, name:"Ali", coins:54000}, ...])
+  function setLeaderboard(entries) {
+    leaderboardData = Array.isArray(entries) ? entries : [];
+    renderRank();
+  }
+  function renderRank() {
+    setMessage("myEarned", state.totalEarned.toLocaleString());
+    const list = document.getElementById("rankList");
+    list.innerHTML = "";
+    const rows = leaderboardData.length ? leaderboardData
+      : (currentUser ? [{ id: currentUser.id, name: "You", coins: state.totalEarned }] : []);
+    document.getElementById("rankNote").classList.toggle("hidden", leaderboardData.length > 0);
+    if (!rows.length) {
+      const p = document.createElement("p");
+      p.className = "muted";
+      p.textContent = tr("No rankings yet.");
+      list.appendChild(p);
+      return;
+    }
+    rows.forEach((r, i) => {
+      const mine = currentUser && String(r.id) === String(currentUser.id);
+      const row = document.createElement("div");
+      row.className = "w-item" + (mine ? " me" : "");
+      const b = document.createElement("b");
+      b.textContent = (i + 1) + ".  " + (mine ? tr("You") : r.name);
+      const c = document.createElement("span");
+      c.className = "act-amt";
+      c.textContent = Number(r.coins).toLocaleString();
+      row.appendChild(b); row.appendChild(c);
+      list.appendChild(row);
+    });
+  }
+
+  /* ---------- Language (English / Urdu) ---------- */
+  let lang = "en";
+  try { lang = localStorage.getItem("clicknexa_lang") || "en"; } catch (e) {}
+
+  const UR = {
+    "Loading ClickNexa...":"کلک نیکسا لوڈ ہو رہا ہے...",
+    "Open in Telegram":"ٹیلیگرام میں کھولیں",
+    "ClickNexa works inside Telegram. Open it from the bot to continue.":"کلک نیکسا ٹیلیگرام کے اندر چلتا ہے۔ جاری رکھنے کے لیے اسے بوٹ سے کھولیں۔",
+    "Open ClickNexa Bot":"کلک نیکسا بوٹ کھولیں",
+    "No internet connection":"انٹرنیٹ کنکشن نہیں ہے",
+    "TELEGRAM ACCOUNT":"ٹیلیگرام اکاؤنٹ",
+    "Connecting...":"کنکٹ ہو رہا ہے...",
+    "Open inside Telegram":"ٹیلیگرام کے اندر کھولیں",
+    "Welcome back":"خوش آمدید",
+    "Your earning space":"آپ کی کمائی کی جگہ",
+    "AVAILABLE COIN BALANCE":"دستیاب کوائن بیلنس",
+    "ClickNexa Coins":"کلک نیکسا کوائنز",
+    "Coins":"کوائنز",
+    "Today's Ads":"آج کے اشتہارات",
+    "Referrals":"ریفرلز",
+    "Daily Bonus":"روزانہ بونس",
+    "Claim every day. A longer streak gives more coins.":"روزانہ حاصل کریں۔ مسلسل دن بڑھنے سے زیادہ کوائنز ملتے ہیں۔",
+    "Claim":"حاصل کریں",
+    "Claimed":"حاصل ہو گیا",
+    "▶ Watch Video":"▶ ویڈیو دیکھیں",
+    "Please wait...":"براہِ کرم انتظار کریں...",
+    "Explore More →":"مزید دیکھیں ←",
+    "Connect Telegram to access your account.":"اپنے اکاؤنٹ کے لیے ٹیلیگرام سے جڑیں۔",
+    "Please open ClickNexa from your Telegram bot.":"براہِ کرم کلک نیکسا کو اپنے ٹیلیگرام بوٹ سے کھولیں۔",
+    "Telegram account connected. Backend account verification is not configured yet.":"ٹیلیگرام اکاؤنٹ جڑ گیا۔ بیک اینڈ ویریفکیشن ابھی فعال نہیں ہے۔",
+    "Please open the app through Telegram first.":"پہلے ایپ کو ٹیلیگرام کے ذریعے کھولیں۔",
+    "Coin history":"کوائنز کی ہسٹری",
+    "No activity yet.":"ابھی کوئی سرگرمی نہیں۔",
+    "Watched a video ad":"ویڈیو اشتہار دیکھا",
+    "Daily bonus":"روزانہ بونس",
+    "Withdrawal request":"ودڈرال کی درخواست",
+    "Withdrawal refunded":"ودڈرال کے کوائنز واپس",
+    "Earn Coins":"کوائنز کمائیں",
+    "Watch Videos":"ویڈیوز دیکھیں",
+    "Watch an advertisement":"اشتہار دیکھیں",
+    "Complete eligible ads. Rewards are subject to server-side verification.":"اہل اشتہارات مکمل کریں۔ انعامات سرور کی تصدیق سے مشروط ہیں۔",
+    "100 Coins per verified ad":"ہر تصدیق شدہ اشتہار پر 100 کوائنز",
+    "Daily progress":"روزانہ پیش رفت",
+    "Bonus Video Ads":"بونس ویڈیو اشتہارات",
+    "Each video can be watched only once and gives 120 Coins. These do not count toward the 50 daily ads.":"ہر ویڈیو صرف ایک بار دیکھی جا سکتی ہے اور 120 کوائنز دیتی ہے۔ یہ روزانہ کے 50 اشتہارات میں شمار نہیں ہوتیں۔",
+    "Video":"ویڈیو",
+    "Watch":"دیکھیں",
+    "Watched":"دیکھ لی",
+    "Checking...":"چیک ہو رہا ہے...",
+    "One-time video ad":"ایک بار والا ویڈیو اشتہار",
+    "This video link is not set yet.":"اس ویڈیو کا لنک ابھی سیٹ نہیں ہے۔",
+    "Advertisement service is not available. Please try again later.":"اشتہار کی سروس دستیاب نہیں۔ بعد میں دوبارہ کوشش کریں۔",
+    "Advertisement is starting...":"اشتہار شروع ہو رہا ہے...",
+    "Checking your reward...":"آپ کا انعام چیک ہو رہا ہے...",
+    "Ad could not be completed. Please try again.":"اشتہار مکمل نہ ہو سکا۔ دوبارہ کوشش کریں۔",
+    "Daily limit reached (50 ads). Come back tomorrow.":"روزانہ کی حد (50 اشتہارات) پوری ہو گئی۔ کل دوبارہ آئیں۔",
+    "Discover opportunities":"مواقع دیکھیں",
+    "Available Tasks":"دستیاب ٹاسکس",
+    "Watch Video Ads":"ویڈیو اشتہارات دیکھیں",
+    "Earn 100 Coins per verified ad":"ہر تصدیق شدہ اشتہار پر 100 کوائنز کمائیں",
+    "100 Coins":"100 کوائنز",
+    "Signup & Download":"سائن اپ اور ڈاؤن لوڈ",
+    "Complete signup and submit proof":"سائن اپ مکمل کریں اور ثبوت بھیجیں",
+    "1,000 Coins":"1,000 کوائنز",
+    "Invite Friends":"دوستوں کو بلائیں",
+    "Earn 2,000 Coins per referral":"ہر ریفرل پر 2,000 کوائنز کمائیں",
+    "2,000 Coins":"2,000 کوائنز",
+    "Signup & Download Task":"سائن اپ اور ڈاؤن لوڈ ٹاسک",
+    "Complete the assigned signup task and submit your screenshot to the official task group for review.":"دیا گیا سائن اپ ٹاسک مکمل کریں اور جانچ کے لیے اسکرین شاٹ سرکاری ٹاسک گروپ میں بھیجیں۔",
+    "Submit Task Proof":"ٹاسک کا ثبوت بھیجیں",
+    "Task proof submission needs a configured Telegram group or backend. No reward has been credited.":"ٹاسک کا ثبوت بھیجنے کے لیے ٹیلیگرام گروپ یا بیک اینڈ درکار ہے۔ ابھی کوئی انعام نہیں ملا۔",
+    "Daily task limit":"روزانہ ٹاسک کی حد",
+    "A maximum of 50 eligible ad views per day is intended across the Ads and Tasks sections. The backend must enforce this limit.":"اشتہارات اور ٹاسکس میں روزانہ زیادہ سے زیادہ 50 اشتہارات کی حد ہے۔ اسے بیک اینڈ پر نافذ کرنا لازمی ہے۔",
+    "Grow your network":"اپنا نیٹ ورک بڑھائیں",
+    "Share your personal link. You get 2,000 Coins for every friend who joins and is verified.":"اپنا لنک شیئر کریں۔ ہر دوست جو شامل ہو اور تصدیق ہو جائے اس پر آپ کو 2,000 کوائنز ملتے ہیں۔",
+    "Telegram login required":"ٹیلیگرام لاگ ان درکار ہے",
+    "Copy Referral Link":"ریفرل لنک کاپی کریں",
+    "Share on Telegram":"ٹیلیگرام پر شیئر کریں",
+    "Successful Referrals":"کامیاب ریفرلز",
+    "Referral Coins":"ریفرل کوائنز",
+    "Referral rewards must be confirmed by the backend. A referral link alone does not guarantee a reward.":"ریفرل انعام کی تصدیق بیک اینڈ سے ہوتی ہے۔ صرف لنک سے انعام کی ضمانت نہیں۔",
+    "Referral link copied.":"ریفرل لنک کاپی ہو گیا۔",
+    "Please copy your referral link manually.":"براہِ کرم ریفرل لنک خود کاپی کریں۔",
+    "Top earners":"سب سے زیادہ کمانے والے",
+    "Recent withdrawals":"حالیہ ودڈرالز",
+    "Paid":"ادا شدہ",
+    "Just now":"ابھی ابھی",
+    "Demo data: sample list for preview only.":"ڈیمو ڈیٹا: یہ صرف پری ویو کے لیے نمونہ لسٹ ہے۔",
+    "No withdrawals to show yet. Real payouts will appear here once the server is connected.":"ابھی دکھانے کے لیے کوئی ودڈرال نہیں۔ سرور جڑنے کے بعد اصل ادائیگیاں یہاں نظر آئیں گی۔",
+    "Leaderboard":"لیڈر بورڈ",
+    "Your total earned":"آپ کی کل کمائی",
+    "You":"آپ",
+    "No rankings yet.":"ابھی کوئی رینکنگ نہیں۔",
+    "Live rankings will appear once the server is connected.":"سرور جڑنے کے بعد لائیو رینکنگ نظر آئے گی۔",
+    "Your account":"آپ کا اکاؤنٹ",
+    "Withdraw Coins":"کوائنز نکالیں",
+    "YOUR AVAILABLE BALANCE":"آپ کا دستیاب بیلنس",
+    "Withdrawal progress":"ودڈرال کی پیش رفت",
+    "Minimum withdrawal: 10,000 Coins.":"کم از کم ودڈرال: 10,000 کوائنز۔",
+    "Methods: EasyPaisa, JazzCash, USDT TRC20.":"طریقے: EasyPaisa، JazzCash، USDT TRC20۔",
+    "Only one withdrawal request is allowed every 24 hours.":"24 گھنٹے میں صرف ایک ودڈرال درخواست کی اجازت ہے۔",
+    "Payment Method":"ادائیگی کا طریقہ",
+    "Account Holder Name":"اکاؤنٹ ہولڈر کا نام",
+    "Name on your account":"آپ کے اکاؤنٹ پر نام",
+    "Amount (Coins)":"رقم (کوائنز)",
+    "Minimum 10000 Coins":"کم از کم 10000 کوائنز",
+    "Enter your TRC20 wallet address":"اپنا TRC20 والیٹ ایڈریس لکھیں",
+    "USDT TRC20 Wallet Address":"USDT TRC20 والیٹ ایڈریس",
+    "EasyPaisa Number":"EasyPaisa نمبر",
+    "JazzCash Number":"JazzCash نمبر",
+    "Check your TRC20 address carefully. Sending USDT to an incorrect network or address may result in permanent loss.":"اپنا TRC20 ایڈریس غور سے چیک کریں۔ غلط نیٹ ورک یا ایڈریس پر USDT بھیجنے سے مستقل نقصان ہو سکتا ہے۔",
+    "2 successful referrals are required before your first withdrawal.":"پہلے ودڈرال سے پہلے 2 کامیاب ریفرلز درکار ہیں۔",
+    "Submit Withdrawal Request":"ودڈرال کی درخواست بھیجیں",
+    "Withdrawal status":"ودڈرال کا اسٹیٹس",
+    "No withdrawal requests yet.":"ابھی کوئی ودڈرال درخواست نہیں۔",
+    "Pending":"زیرِ التواء",
+    "Approved":"منظور",
+    "Rejected":"مسترد",
+    "Please connect your Telegram account first.":"پہلے اپنا ٹیلیگرام اکاؤنٹ جوڑیں۔",
+    "Please enter the account holder name.":"اکاؤنٹ ہولڈر کا نام لکھیں۔",
+    "Minimum withdrawal is 10,000 Coins.":"کم از کم ودڈرال 10,000 کوائنز ہے۔",
+    "Amount is higher than your balance.":"رقم آپ کے بیلنس سے زیادہ ہے۔",
+    "Please enter a valid TRC20 wallet address.":"درست TRC20 والیٹ ایڈریس لکھیں۔",
+    "Enter a valid mobile number like 03XXXXXXXXX.":"درست موبائل نمبر لکھیں، جیسے 03XXXXXXXXX۔",
+    "Home":"ہوم",
+    "Ads":"اشتہارات",
+    "Tasks":"ٹاسکس",
+    "Refer":"ریفر",
+    "Rank":"رینک",
+    "Wallet":"والیٹ"
+  };
+
+  const UR_PATTERNS = [
+    [/^(\d+) \/ (\d+) ads watched$/, "$1 / $2 اشتہارات دیکھے"],
+    [/^Wait (\d+)s$/, "انتظار $1 سیکنڈ"],
+    [/^(\d+) min ago$/, "$1 منٹ پہلے"],
+    [/^(\d+) h ago$/, "$1 گھنٹے پہلے"],
+    [/^(.+) \/ 10,000 Coins$/, "$1 / 10,000 کوائنز"],
+    [/^\+(\d+) Coins received$/, "+$1 کوائنز مل گئے"],
+    [/^\+(\d+) Coins added\.$/, "+$1 کوائنز شامل ہو گئے۔"],
+    [/^You will receive: (.+)$/, "آپ کو ملیں گے: $1"],
+    [/^Day (\d+) • Today: \+(\d+) Coins$/, "دن $1 • آج: +$2 کوائنز"],
+    [/^Claimed today \(day (\d+)\)\. Come back tomorrow\.$/, "آج حاصل کر لیا (دن $1)۔ کل دوبارہ آئیں۔"],
+    [/^ID: (.+)$/, "آئی ڈی: $1"],
+    [/^Your referrals: (\d+) \/ (\d+)\.$/, "آپ کے ریفرلز: $1 / $2۔"],
+    [/^You need at least 10,000 Coins to withdraw\. Your balance: (.+)\.$/, "ودڈرال کے لیے کم از کم 10,000 کوائنز چاہئیں۔ آپ کا بیلنس: $1۔"],
+    [/^Only one withdrawal every 24 hours\. Try again in (\d+)h (\d+)m\.$/, "24 گھنٹے میں صرف ایک ودڈرال۔ $1 گھنٹے $2 منٹ بعد دوبارہ کوشش کریں۔"],
+    [/^Request submitted: (.+) via (.+)\. Status: Pending\.$/, "درخواست بھیج دی گئی: $1 بذریعہ $2۔ اسٹیٹس: زیرِ التواء۔"],
+    [/^This (address|number) is locked to your account\. Withdrawals can only go here\.$/, "یہ نمبر/ایڈریس آپ کے اکاؤنٹ سے لاک ہے۔ ودڈرال صرف یہیں جائیں گے۔"],
+    [/^Enter your own (address|number)\. After your first request it is locked to your account\.$/, "اپنا ہی نمبر/ایڈریس لکھیں۔ پہلی درخواست کے بعد یہ اکاؤنٹ سے لاک ہو جاتا ہے۔"]
+  ];
+
+  function tr(str) {
+    if (lang !== "ur" || !str) return str;
+    if (UR[str]) return UR[str];
+    for (const pair of UR_PATTERNS) {
+      if (pair[0].test(str)) return str.replace(pair[0], pair[1]);
+    }
+    return str;
+  }
+
+  function applyLang() {
+    document.body.classList.toggle("ur", lang === "ur");
+    document.documentElement.lang = lang === "ur" ? "ur" : "en";
+    document.getElementById("langBtn").textContent = lang === "ur" ? "English" : "اردو";
+
+    renderDashboard();
+    document.querySelectorAll("[data-en]").forEach(el => { el.textContent = tr(el.dataset.en); });
+
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(n => {
+      const p = n.parentElement;
+      if (!p || p.tagName === "SCRIPT" || p.tagName === "STYLE" || p.closest("[data-en]")) return;
+      const key = n.__en || n.nodeValue.trim();
+      if (!key) return;
+      const out = tr(key);
+      if (out !== key || n.__en) { n.__en = key; n.nodeValue = out; }
+    });
+
+    document.querySelectorAll("[placeholder]").forEach(el => {
+      if (el.id === "accountNumber") return;
+      if (!el.dataset.enPh) el.dataset.enPh = el.getAttribute("placeholder");
+      el.setAttribute("placeholder", tr(el.dataset.enPh));
+    });
+  }
+
+  function toggleLang() {
+    lang = lang === "ur" ? "en" : "ur";
+    try { localStorage.setItem("clicknexa_lang", lang); } catch (e) {}
+    applyLang();
+  }
+
+  window.addEventListener("load", () => {
+    updateOnline();
+    applyLang();
+    telegramLogin();
+  });
 </script>
 </body>
 </html>
