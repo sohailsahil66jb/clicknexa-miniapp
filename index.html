@@ -434,6 +434,7 @@ async function telegramLogin(){
   message.textContent = "Telegram login successful!";
 
   await loadDashboard();
+adminInit();
 
  } catch(error) {
   console.error("ClickNexa Login Error:", error);
