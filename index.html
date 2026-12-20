@@ -347,7 +347,7 @@ const SUPABASE_PUBLIC_KEY =
 let currentUser = null;
 let dashboardData = {};
 
-const tg = window.Telegram.WebApp;
+const tg = window.Telegram?.WebApp || null;
 
 // CHANGE BETWEEN FOUR PAGES
 function showTab(id,btn){
@@ -372,6 +372,80 @@ function showTab(id,btn){
 
 // TELEGRAM LOGIN
 async function telegramLogin(){
+ const status = document.getElementById("loginStatus");
+ const message = document.getElementById("loginMessage");
+
+ try {
+  if (!tg) {
+   throw new Error("Telegram Mini App SDK load nahi hua. Bot ke andar se open karein.");
+  }
+
+  tg.ready();
+  tg.expand();
+
+  if (!tg.initData) {
+   throw new Error("Telegram login data nahi mila. Mini App dobara open karein.");
+  }
+
+  status.textContent = "Logging in...";
+  message.textContent = "Account verify ho raha hai...";
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+
+  let response;
+
+  try {
+   response = await fetch(FUNCTION_URL, {
+    method: "POST",
+    headers: {
+     "Content-Type": "application/json",
+     "apikey": SUPABASE_PUBLIC_KEY
+    },
+    body: JSON.stringify({initData: tg.initData}),
+    signal: controller.signal
+   });
+  } finally {
+   clearTimeout(timeout);
+  }
+
+  const result = await response.json();
+
+  if (!response.ok || !result.success || !result.user) {
+   throw new Error(result.error || result.message || "Login failed");
+  }
+
+  currentUser = result.user;
+
+  document.getElementById("userName").textContent =
+   currentUser.username || "Telegram User";
+
+  document.getElementById("userId").textContent =
+   "Telegram ID: " + currentUser.telegram_id;
+
+  document.getElementById("balance").textContent =
+   "PKR " + Number(currentUser.balance || 0).toFixed(2);
+
+  document.getElementById("referralLink").value =
+   "https://t.me/ClickNexaEarnBot?startapp=ref_" +
+   currentUser.telegram_id;
+
+  status.textContent = "Logged In ✓";
+  message.textContent = "Telegram login successful!";
+
+  await loadDashboard();
+
+ } catch(error) {
+  console.error("ClickNexa Login Error:", error);
+
+  status.textContent = "Login Failed";
+
+  message.textContent =
+   error.name === "AbortError"
+   ? "Server response timeout. Please try again."
+   : error.message;
+ }
+}
  const status=document.getElementById("loginStatus");
  const message=document.getElementById("loginMessage");
 
