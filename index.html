@@ -815,7 +815,9 @@ async function adminLoadWithdrawals() {
 }
 
 async function adminReviewWithdrawal(id, decision) {
-  if (!confirm("کیا آپ واقعی یہ درخواست " + decision + کرنا چاہتے ہیں؟")) return;
+
+if (!confirm("کیا آپ واقعی یہ درخواست " + decision + " کرنا چاہتے ہیں؟")) return;
+  
 
   try {
     const action = decision === "approve"
