@@ -1,1 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="https://libtl.com/sdk.js" data-zone="12508146" data-sdk="show_12508146"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClickNexa</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f7f4;color:#202536;font-family:Arial,sans-serif;padding-bottom:78px}
+header{background:white;padding:17px 20px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px #00000008}
+.logo{font-size:25px;font-weight:800;color:#202536}
+.logo span{color:#c69c3c}
+.pill{background:#fff8df;border:1px solid #e8d9a9;border-radius:20px;padding:9px 12px;font-size:12px;color:#78652d}
+main{padding:18px}
+.balance{background:linear-gradient(120deg,#292719,#62502b);border-radius:23px;padding:22px;color:white;box-shadow:0 8px 20px #8b754022}
+.muted{font-size:12px;color:#d9cfac}
+.amount{font-size:35px;color:#f5d77c;font-weight:800;margin:12px 0 5px}
+.quick{display:flex;justify-content:space-between;border-top:1px solid #ffffff30;margin-top:20px;padding-top:16px;font-size:12px;color:#f0e1b5}
+h3{font-size:18px;margin:24px 0 12px}
+.panel{background:white;border:1px solid #eee8d7;border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 5px 18px #00000008}
+.ad{background:linear-gradient(120deg,#fff,#f1f2f5);border:1px solid #d8c58a;border-radius:17px;padding:17px;display:flex;align-items:center;gap:13px}
+.play{height:55px;width:55px;flex-shrink:0;border-radius:50%;background:#20243a;color:#f5d77c;display:grid;place-items:center;font-size:23px}
+button{border:0;border-radius:10px;background:#d7b65f;color:#292719;padding:12px 15px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+.sub{font-size:12px;color:#858585;margin-top:7px;line-height:1.5}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.stat{background:#f8f7f2;border:1px solid #eee9dc;border-radius:15px;padding:15px}
+.stat b{display:block;font-size:23px;margin-top:8px}
+.stat small{color:#858585}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e8e2d4;display:grid;grid-template-columns:repeat(4,1fr);padding:10px 4px max(10px,env(safe-area-inset-bottom));z-index:5}
+nav button{background:white;color:#888;border-radius:10px;padding:8px 2px;font-size:12px}
+nav button.active{background:#fff8e3;color:#96752d}
+nav span{display:block;font-size:21px;margin-bottom:4px}
+.section{display:none}
+.section.active{display:block}
+#loginMessage{overflow-wrap:anywhere}
+.field{width:100%;padding:13px;margin-top:10px;border:1px solid #ddd;border-radius:10px;background:white;color:#202536;font-size:14px}
+.action{width:100%;margin-top:12px}
+.hidden{display:none}
+.notice{background:#fff8e3;border:1px solid #e8d9a9;border-radius:12px;padding:12px;color:#78652d;font-size:13px;margin-top:12px}
+
+/* ClickNexa Admin Panel */
+nav.admin-visible {
+  grid-template-columns: repeat(5, 1fr) !important;
+}
+.admin-panel {
+  padding: 14px;
+  padding-bottom: 90px;
+}
+.admin-card {
+  background: white;
+  border-radius: 13px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.admin-panel input {
+  width: 100%;
+  padding: 12px;
+  margin: 6px 0;
+  border: 1px solid #ddd;
+  border-radius: 9px;
+  box-sizing: border-box;
+}
+.admin-panel button {
+  padding: 10px 13px;
+  margin: 4px;
+  border: 0;
+  border-radius: 8px;
+  background: #c69c3c;
+  color: white;
+}
+.admin-panel button.reject {
+  background: #d9534f;
+}
+.admin-panel img {
+  max-width: 100%;
+  max-height: 240px;
+}
+.admin-result {
+  overflow-wrap: anywhere;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+ <div>
+  <div class="logo">✦ Click<span>Nexa</span></div>
+  <div class="sub">EARN SMARTLY</div>
+ </div>
+ <div class="pill" id="loginStatus">Connecting...</div>
+</header>
+
+<main>
+
+<!-- PAGE 1: WATCH ADS -->
+<section id="ads" class="section active">
+
+ <div class="panel">
+  <b id="userName">Telegram User</b>
+  <div class="sub" id="userId">User ID: Waiting...</div>
+  <div class="sub" id="loginMessage">Connecting to Telegram...</div>
+ </div>
+
+ <div class="balance">
+  <div class="muted">TOTAL BALANCE</div>
+  <div class="amount" id="balance">PKR 0.00</div>
+  <div class="muted">Available balance</div>
+  <div class="quick">
+   <span>◉ Watch Ads</span>
+   <span>✓ Tasks</span>
+   <span>♧ Invite</span>
+  </div>
+ </div>
+
+ <h3>Watch Ads & Earn</h3>
+
+ <div class="panel">
+  <div class="ad">
+   <div class="play">▶</div>
+   <div style="flex:1">
+    <b>Watch Advertisement</b>
+    <div class="sub">Earn PKR 0.25 per valued ad</div>
+   </div>
+   <button id="watchButton" onclick="watchAd()">Watch Now</button>
+  </div>
+
+  <div class="sub" style="margin-top:18px">
+   Daily limit: 20 ads
+  </div>
+
+  <div class="stats">
+   <div class="stat">
+    <small>TODAY WATCHED</small>
+    <b id="adCount">0 / 20</b>
+   </div>
+   <div class="stat">
+    <small>TOTAL EARNED</small>
+    <b id="adEarned">PKR 0</b>
+   </div>
+  </div>
+
+  <div class="sub" id="adMessage"></div>
+ </div>
+
+</section>
+
+<!-- PAGE 2: TASKS -->
+<section id="tasks" class="section">
+
+ <h3>Complete Tasks</h3>
+
+ <div class="panel">
+  <b>📲 Download & Sign Up</b>
+
+  <p class="sub">
+   1. Open the app using the button below.<br>
+   2. Download and complete signup.<br>
+   3. Exchange 60 Coins in that app.<br>
+   4. Upload your screenshot proof here.
+  </p>
+
+  <a href="https://s.hifamiapp.com/1/E5vXKxqha"
+     target="_blank"
+     style="display:block;text-decoration:none;text-align:center;background:#d7b65f;color:#292719;padding:13px;border-radius:10px;font-weight:bold;margin-top:14px">
+    Open App
+  </a>
+
+  <div class="sub" style="margin-top:15px">
+   Upload your screenshot (maximum 5 MB)
+  </div>
+
+  <input class="field" type="file" id="proofFile" accept="image/*">
+
+  <button class="action" id="proofButton" onclick="submitProof()">
+   Submit Screenshot
+  </button>
+
+  <p class="sub">Reward: PKR 20 after admin approval.</p>
+  <p class="sub" id="taskMessage"></p>
+ </div>
+
+</section>
+
+<!-- PAGE 3: REFERRAL -->
+<section id="invite" class="section">
+
+ <h3>Invite Friends</h3>
+
+ <div class="panel">
+  <b>Grow with ClickNexa</b>
+
+  <p class="sub">
+   Earn PKR 20 for each successful verified referral.
+  </p>
+
+  <div class="stats">
+   <div class="stat">
+    <small>SUCCESSFUL REFERRALS</small>
+    <b id="refCount">0</b>
+   </div>
+
+   <div class="stat">
+    <small>REFERRAL REWARD</small>
+    <b>PKR 20</b>
+   </div>
+  </div>
+
+  <input id="referralLink" type="text" readonly
+   placeholder="Your referral link will appear here"
+   class="field">
+
+  <button onclick="copyReferral()" class="action">
+   Copy Referral Link
+  </button>
+
+  <button onclick="shareReferral()" class="action">
+   Share with Friends
+  </button>
+ </div>
+
+</section>
+
+<!-- PAGE 4: WITHDRAW -->
+<section id="withdraw" class="section">
+
+ <h3>Withdraw Earnings</h3>
+
+ <div class="panel">
+  <div id="withdrawNotice" class="notice">
+   Minimum withdrawal PKR 100 اور 2 referrals ضروری ہیں۔
+  </div>
+
+  <button class="action" onclick="showWithdrawForm()">
+   Request Withdrawal
+  </button>
+
+  <div id="withdrawForm" class="hidden">
+
+   <select id="paymentMethod" class="field">
+    <option value="Easypaisa">Easypaisa</option>
+    <option value="JazzCash">JazzCash</option>
+   </select>
+
+   <input id="accountName" class="field"
+    type="text" placeholder="Account Name">
+
+   <input id="accountNumber" class="field"
+    type="text" placeholder="Account Number">
+
+   <input id="withdrawAmount" class="field"
+    type="number" min="100" step="0.01"
+    placeholder="Amount in PKR">
+
+   <button class="action" onclick="submitWithdrawal()">
+    Withdraw
+   </button>
+
+   <p id="withdrawMessage" class="sub"></p>
+  </div>
+ </div>
+</section>
+  <!-- PAGE 5: ADMIN PANEL -->
+<section id="admin" class="section">
+  <div class="admin-panel">
+    <h2>✦ ClickNexa Admin</h2>
+
+    <div class="admin-card">
+      <h3>Withdrawal Requests</h3>
+      <button onclick="adminLoadWithdrawals()">Refresh Withdrawals</button>
+      <div id="adminWithdrawals">درخواستیں دیکھنے کے لیے Refresh دبائیں۔</div>
+    </div>
+
+    <div class="admin-card">
+      <h3>Task Screenshot Requests</h3>
+      <button onclick="adminLoadTasks()">Refresh Tasks</button>
+      <div id="adminTasks">درخواستیں دیکھنے کے لیے Refresh دبائیں۔</div>
+    </div>
+
+    <div class="admin-card">
+      <h3>Search User</h3>
+      <input id="adminTelegramId" placeholder="User Telegram ID">
+      <button onclick="adminSearchUser()">Search User</button>
+      <div id="adminUserResult" class="admin-result"></div>
+    </div>
+
+    <div class="admin-card">
+      <h3>Balance Control</h3>
+      <input id="adminBalanceId" placeholder="User Telegram ID">
+      <input id="adminBalanceAmount" type="number" min="0.01" step="0.01" placeholder="Amount in PKR">
+      <button onclick="adminAdjustBalance('add')">Add Balance</button>
+      <button class="reject" onclick="adminAdjustBalance('subtract')">Subtract Balance</button>
+      <div id="adminBalanceResult" class="admin-result"></div>
+    </div>
+
+    <div class="admin-card">
+      <h3>Block / Unblock User</h3>
+      <input id="adminStatusId" placeholder="User Telegram ID">
+      <button class="reject" onclick="adminChangeStatus(false)">Block User</button>
+      <button onclick="adminChangeStatus(true)">Unblock User</button>
+      <div id="adminStatusResult" class="admin-result"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOUR PAGE BOTTOM NAVIGATION -->
+<nav>
+ <button class="active" data-page="ads" onclick="showTab('ads',this)">
+  <span>▶</span>Ads
+ </button>
+
+ <button data-page="tasks" onclick="showTab('tasks',this)">
+  <span>☑</span>Tasks
+ </button>
+
+ <button data-page="invite" onclick="showTab('invite',this)">
+  <span>♧</span>Referral
+ </button>
+
+ <button data-page="withdraw" onclick="showTab('withdraw',this)">
+  <span>＄</span>Withdraw
+ </button>
+  <button id="adminNav" style="display:none"
+ onclick="showTab('admin',this)">
+ <span>⚙️</span>
+ <small>Admin</small>
+</button>
+</nav>
+
+<script>
+const FUNCTION_URL =
+"https://mniljvzgjwtsojxwvtdb.supabase.co/functions/v1/telegram-login";
+
+const API_URL =
+"https://mniljvzgjwtsojxwvtdb.supabase.co/functions/v1/clicknexa-api";
+
+const SUPABASE_PUBLIC_KEY =
+"sb_publishable_FPKl86D4kJmNYzxlk9HIqA_9a2eJEbT";
+
+let currentUser = null;
+let dashboardData = {};
+
+const tg = window.Telegram?.WebApp || null;
+
+// CHANGE BETWEEN FOUR PAGES
+function showTab(id,btn){
+ document.querySelectorAll('.section').forEach(section=>{
+  section.classList.remove('active');
+ });
+
+ const page=document.getElementById(id);
+
+ if(page){
+  page.classList.add('active');
+ }
+
+ document.querySelectorAll('nav button').forEach(button=>{
+  button.classList.remove('active');
+ });
+
+ if(btn){
+  btn.classList.add('active');
+ }
+}
+
+// TELEGRAM LOGIN
+async function telegramLogin(){
+ const status = document.getElementById("loginStatus");
+ const message = document.getElementById("loginMessage");
+
+ try {
+  if (!tg) {
+   throw new Error("Telegram Mini App SDK load nahi hua. Bot ke andar se open karein.");
+  }
+
+  tg.ready();
+  tg.expand();
+
+  if (!tg.initData) {
+   throw new Error("Telegram login data nahi mila. Mini App dobara open karein.");
+  }
+
+  status.textContent = "Logging in...";
+  message.textContent = "Account verify ho raha hai...";
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+
+  let response;
+
+  try {
+   response = await fetch(FUNCTION_URL, {
+    method: "POST",
+    headers: {
+     "Content-Type": "application/json",
+     "apikey": SUPABASE_PUBLIC_KEY
+    },
+    body: JSON.stringify({initData: tg.initData}),
+    signal: controller.signal
+   });
+  } finally {
+   clearTimeout(timeout);
+  }
+
+  const result = await response.json();
+
+  if (!response.ok || !result.success || !result.user) {
+   throw new Error(result.error || result.message || "Login failed");
+  }
+
+  currentUser = result.user;
+
+  document.getElementById("userName").textContent =
+   currentUser.username || "Telegram User";
+
+  document.getElementById("userId").textContent =
+   "Telegram ID: " + currentUser.telegram_id;
+
+  document.getElementById("balance").textContent =
+   "PKR " + Number(currentUser.balance || 0).toFixed(2);
+
+  document.getElementById("referralLink").value =
+   "https://t.me/ClickNexaEarnBot?startapp=ref_" +
+   currentUser.telegram_id;
+
+  status.textContent = "Logged In ✓";
+  message.textContent = "Telegram login successful!";
+
+  await loadDashboard();
+adminInit();
+
+ } catch(error) {
+  console.error("ClickNexa Login Error:", error);
+
+  status.textContent = "Login Failed";
+
+  message.textContent =
+   error.name === "AbortError"
+   ? "Server response timeout. Please try again."
+   : error.message;
+ }
+}
+
+
+// API REQUEST
+async function apiRequest(action,extra={}){
+ const response=await fetch(API_URL,{
+  method:"POST",
+  headers:{
+   "Content-Type":"application/json",
+   "apikey":SUPABASE_PUBLIC_KEY
+  },
+  body:JSON.stringify({
+   action:action,
+   initData:tg.initData,
+   ...extra
+  })
+ });
+
+ const result=await response.json();
+
+ if(!response.ok || result.success===false){
+  throw new Error(result.message || result.error || "Request failed");
+ }
+
+ return result;
+}
+
+// LOAD ACCOUNT DATA
+async function loadDashboard(){
+ try{
+  const result=await apiRequest("dashboard");
+  const data=result.data || result;
+
+  dashboardData=data;
+
+  document.getElementById("balance").textContent=
+   "PKR "+Number(data.balance || 0).toFixed(2);
+
+  document.getElementById("refCount").textContent=
+   data.referral_count || 0;
+
+  document.getElementById("adCount").textContent=
+   (data.today_ads || 0)+" / 20";
+
+  document.getElementById("adEarned").textContent=
+   "PKR "+Number(data.ad_earned || 0).toFixed(2);
+
+  const watchButton=document.getElementById("watchButton");
+
+  if(Number(data.today_ads || 0)>=20){
+   watchButton.disabled=true;
+   document.getElementById("adMessage").textContent=
+    "Daily limit reached. Come back tomorrow.";
+  }else{
+   watchButton.disabled=false;
+  }
+
+ }catch(error){
+  console.log("Dashboard error:",error.message);
+ }
+}
+
+// WATCH ADS
+async function watchAd(){
+ const button=document.getElementById("watchButton");
+ const message=document.getElementById("adMessage");
+
+ if(!currentUser) return;
+
+ if(Number(dashboardData.today_ads || 0)>=20){
+  message.textContent="Daily limit reached.";
+  return;
+ }
+
+ if(typeof window.show_12508146!=="function"){
+  message.textContent="Ad is not ready. Please try again.";
+  return;
+ }
+
+ button.disabled=true;
+ message.textContent="Opening advertisement...";
+
+ try{
+  const ymid = crypto.randomUUID();
+
+  await window.show_12508146({ymid:ymid});
+
+  message.textContent=
+   "Ad opened. Reward is added after Monetag confirms a valued ad.";
+
+ }catch(error){
+  message.textContent="Ad could not be shown. Please try again.";
+ }
+
+ await loadDashboard();
+
+ if(Number(dashboardData.today_ads || 0)<20){
+  button.disabled=false;
+ }
+}
+
+// SUBMIT TASK SCREENSHOT
+async function submitProof(){
+ const file=document.getElementById("proofFile").files[0];
+ const message=document.getElementById("taskMessage");
+ const button=document.getElementById("proofButton");
+
+ if(!file){
+  message.textContent="Please select your screenshot.";
+  return;
+ }
+
+ if(!file.type.startsWith("image/")){
+  message.textContent="Please select an image.";
+  return;
+ }
+
+ if(file.size>5*1024*1024){
+  message.textContent="Image must be 5 MB or smaller.";
+  return;
+ }
+
+ button.disabled=true;
+ message.textContent="Uploading screenshot...";
+
+ try{
+  const formData=new FormData();
+
+  formData.append("action","submit_proof");
+  formData.append("initData",tg.initData);
+  formData.append("proof",file);
+
+  const response=await fetch(API_URL,{
+   method:"POST",
+   headers:{
+    "apikey":SUPABASE_PUBLIC_KEY
+   },
+   body:formData
+  });
+
+  const result=await response.json();
+
+  if(!response.ok || result.success===false){
+   throw new Error(result.message || result.error || "Upload failed");
+  }
+
+  message.textContent=
+   "Screenshot submitted. Wait for admin approval.";
+
+  document.getElementById("proofFile").value="";
+
+ }catch(error){
+  message.textContent=error.message;
+ }
+
+ button.disabled=false;
+}
+
+// COPY REFERRAL
+async function copyReferral(){
+ const link=document.getElementById("referralLink").value;
+
+ if(!link){
+  alert("Referral link is not ready!");
+  return;
+ }
+
+ try{
+  await navigator.clipboard.writeText(link);
+  alert("Referral link copied!");
+ }catch(error){
+  alert("Please copy the link manually.");
+ }
+}
+
+// SHARE REFERRAL
+function shareReferral(){
+ const link=document.getElementById("referralLink").value;
+
+ if(!link){
+  alert("Referral link is not ready!");
+  return;
+ }
+
+ const text="Join ClickNexa and start earning!";
+
+ const shareUrl="https://t.me/share/url?url="+
+  encodeURIComponent(link)+"&text="+encodeURIComponent(text);
+
+ window.open(shareUrl,"_blank");
+}
+
+// OPEN WITHDRAWAL FORM
+function showWithdrawForm(){
+ const form=document.getElementById("withdrawForm");
+ const notice=document.getElementById("withdrawNotice");
+ const message=document.getElementById("withdrawMessage");
+
+ form.classList.toggle("hidden");
+
+ if(form.classList.contains("hidden")) return;
+
+ const balance=Number(dashboardData.balance || 0);
+ const referrals=Number(dashboardData.referral_count || 0);
+
+ const fields=form.querySelectorAll("input,select,button");
+
+ if(balance<100){
+  notice.textContent="Minimum balance required is PKR 100.";
+  fields.forEach(el=>el.disabled=true);
+  return;
+ }
+
+ if(referrals<2){
+  notice.textContent=
+   "You need 2 successful referrals before withdrawal.";
+  fields.forEach(el=>el.disabled=true);
+  return;
+ }
+
+ notice.textContent="You can submit your withdrawal request.";
+
+ fields.forEach(el=>el.disabled=false);
+ message.textContent="";
+}
+
+// SUBMIT WITHDRAWAL
+async function submitWithdrawal(){
+ const message=document.getElementById("withdrawMessage");
+
+ const payment_method=
+  document.getElementById("paymentMethod").value;
+
+ const account_name=
+  document.getElementById("accountName").value.trim();
+
+ const account_number=
+  document.getElementById("accountNumber").value.trim();
+
+ const amount=
+  Number(document.getElementById("withdrawAmount").value);
+
+ if(!account_name || !account_number || !amount){
+  message.textContent="Please fill in all fields.";
+  return;
+ }
+
+ if(amount<100){
+  message.textContent="Minimum withdrawal is PKR 100.";
+  return;
+ }
+
+ message.textContent="Submitting request...";
+
+ try{
+  const result=await apiRequest("withdraw",{
+   payment_method:payment_method,
+   account_name:account_name,
+   account_number:account_number,
+   amount:amount
+  });
+
+  message.textContent=
+   result.message || "Withdrawal request submitted.";
+
+  await loadDashboard();
+
+ }catch(error){
+  message.textContent=error.message;
+ }
+}
+
+// START APP
+window.addEventListener("load",telegramLogin);
+  
+// ===============================
+// CLICKNEXA ADMIN PANEL
+// ===============================
+
+const ADMIN_API_URL =
+"https://mniljvzgjwtsojxwvtdb.supabase.co/functions/v1/clicknexa-admin";
+
+const ADMIN_TELEGRAM_ID = "9277578823";
+
+function adminEscape(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[c]);
+}
+
+async function adminRequest(action, extra = {}) {
+  const response = await fetch(ADMIN_API_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "apikey": SUPABASE_PUBLIC_KEY
+    },
+    body: JSON.stringify({
+      action,
+      initData: tg.initData,
+      ...extra
+    })
+  });
+
+  const result = await response.json();
+
+  if (!response.ok || result.error || result.success === false) {
+    throw new Error(result.error || result.message || "Admin request failed");
+  }
+
+  return result;
+}
+
+function adminShowError(id, error) {
+  document.getElementById(id).textContent =
+    "خرابی: " + (error.message || error);
+}
+
+// صرف ایڈمن کو Admin بٹن دکھائیں
+function adminInit() {
+  const telegramUser = tg.initDataUnsafe?.user;
+
+  if (!telegramUser ||
+      String(telegramUser.id) !== ADMIN_TELEGRAM_ID) {
+    return;
+  }
+
+  document.getElementById("adminNav").style.display = "block";
+
+  const nav = document.querySelector("nav");
+  if (nav) nav.classList.add("admin-visible");
+}
+
+// Withdraw Requests
+async function adminLoadWithdrawals() {
+  const box = document.getElementById("adminWithdrawals");
+  box.textContent = "Loading...";
+
+  try {
+    const result = await adminRequest("withdrawal_list");
+    const items = result.withdrawals || [];
+
+    if (!items.length) {
+      box.textContent = "کوئی Pending Withdrawal نہیں ہے۔";
+      return;
+    }
+
+    box.innerHTML = items.map(w => `
+      <div class="admin-card">
+        <b>Withdrawal #${adminEscape(w.id)}</b>
+        <p>Amount: Rs ${adminEscape(w.amount)}</p>
+        <p>Method: ${adminEscape(w.method)}</p>
+        <p>Name: ${adminEscape(w.account_name)}</p>
+        <p>Account: ${adminEscape(w.account_number)}</p>
+        <p>User ID: ${adminEscape(w.user_id)}</p>
+        <button onclick="adminReviewWithdrawal(${Number(w.id)},'approve')">Approve</button>
+        <button class="reject" onclick="adminReviewWithdrawal(${Number(w.id)},'reject')">Reject</button>
+      </div>
+    `).join("");
+
+  } catch (error) {
+    adminShowError("adminWithdrawals", error);
+  }
+}
+
+async function adminReviewWithdrawal(id, decision) {
+  if (!confirm("کیا آپ واقعی یہ درخواست " + decision + کرنا چاہتے ہیں؟")) return;
+
+  try {
+    const action = decision === "approve"
+      ? "withdrawal_approve"
+      : "withdrawal_reject";
+
+    const result = await adminRequest(action, {
+      withdrawal_id: id
+    });
+
+    alert(result.message || "درخواست اپ ڈیٹ ہو گئی۔");
+    adminLoadWithdrawals();
+
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+// Task Requests
+async function adminLoadTasks() {
+  const box = document.getElementById("adminTasks");
+  box.textContent = "Loading...";
+
+  try {
+    const result = await adminRequest("task_list");
+    const tasks = result.tasks || [];
+
+    if (!tasks.length) {
+      box.textContent = "کوئی Pending Task نہیں ہے۔";
+      return;
+    }
+
+    box.innerHTML = tasks.map(t => `
+      <div class="admin-card">
+        <b>Task Submission</b>
+        <p>Telegram ID: ${adminEscape(t.telegram_id)}</p>
+        <p>Submission: ${adminEscape(t.id)}</p>
+        ${t.proof_url
+          ? `<a href="${adminEscape(t.proof_url)}" target="_blank">
+              <img src="${adminEscape(t.proof_url)}" alt="Task proof">
+             </a>`
+          : "<p>Screenshot دستیاب نہیں۔</p>"
+        }
+        <button onclick="adminReviewTask('${adminEscape(t.id)}','approve')">Approve</button>
+        <button class="reject" onclick="adminReviewTask('${adminEscape(t.id)}','reject')">Reject</button>
+      </div>
+    `).join("");
+
+  } catch (error) {
+    adminShowError("adminTasks", error);
+  }
+}
+
+async function adminReviewTask(id, decision) {
+  if (!confirm("کیا آپ یہ Task " + decision + کرنا چاہتے ہیں؟")) return;
+
+  try {
+    const action = decision === "approve"
+      ? "task_approve"
+      : "task_reject";
+
+    await adminRequest(action, {
+      submission_id: id
+    });
+
+    alert("Task " + decision + " کی درخواست مکمل ہو گئی۔");
+    adminLoadTasks();
+
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+// Search User
+async function adminSearchUser() {
+  const id = document.getElementById("adminTelegramId").value.trim();
+  const box = document.getElementById("adminUserResult");
+
+  if (!id) {
+    box.textContent = "Telegram ID درج کریں۔";
+    return;
+  }
+
+  box.textContent = "Searching...";
+
+  try {
+    const result = await adminRequest("user_search", {
+      telegram_id: id
+    });
+
+    const u = result.user;
+
+    if (!u) {
+      box.textContent = "User نہیں ملا۔";
+      return;
+    }
+
+    box.innerHTML = `
+      <b>User Found</b>
+      <p>Telegram ID: ${adminEscape(u.telegram_id)}</p>
+      <p>Username: ${adminEscape(u.username || "N/A")}</p>
+      <p>Balance: Rs ${adminEscape(u.balance)}</p>
+      <p>Referrals: ${adminEscape(u.referral_count)}</p>
+      <p>Status: ${u.is_active ? "Active" : "Blocked"}</p>
+    `;
+
+    document.getElementById("adminBalanceId").value = u.telegram_id;
+    document.getElementById("adminStatusId").value = u.telegram_id;
+
+  } catch (error) {
+    adminShowError("adminUserResult", error);
+  }
+}
+
+// Add / Subtract Balance
+async function adminAdjustBalance(operation) {
+  const telegram_id =
+    document.getElementById("adminBalanceId").value.trim();
+
+  const amount =
+    Number(document.getElementById("adminBalanceAmount").value);
+
+  const box = document.getElementById("adminBalanceResult");
+
+  if (!telegram_id || !Number.isFinite(amount) || amount <= 0) {
+    box.textContent = "درست Telegram ID اور رقم درج کریں۔";
+    return;
+  }
+
+  if (!confirm("کیا آپ " + operation + " Rs " + amount + " کرنا چاہتے ہیں؟")) return;
+
+  try {
+    const result = await adminRequest("balance_adjust", {
+      telegram_id,
+      operation,
+      amount
+    });
+
+    box.textContent = JSON.stringify(result.result ?? result);
+    alert("Balance کی درخواست مکمل ہو گئی۔");
+
+  } catch (error) {
+    adminShowError("adminBalanceResult", error);
+  }
+}
+
+// Block / Unblock User
+async function adminChangeStatus(is_active) {
+  const telegram_id =
+    document.getElementById("adminStatusId").value.trim();
+
+  const box = document.getElementById("adminStatusResult");
+
+  if (!telegram_id) {
+    box.textContent = "Telegram ID درج کریں۔";
+    return;
+  }
+
+  if (!confirm(is_active ? "کیا User کو Unblock کرنا ہے؟" : "کیا User کو Block کرنا ہے؟")) return;
+
+  try {
+    const result = await adminRequest("account_status", {
+      telegram_id,
+      is_active
+    });
+
+    box.textContent = JSON.stringify(result.result ?? result);
+    alert("Account status کی درخواست مکمل ہو گئی۔");
+
+  } catch (error) {
+    adminShowError("adminStatusResult", error);
+  }
+}
+
+</script>
+
+</body>
+</html>
