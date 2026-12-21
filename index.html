@@ -259,7 +259,23 @@
   <b>Loading ClickNexa...</b>
 </div>
 <script>
+  window.__showErr = function (msg) {
+    try {
+      var b = document.getElementById("errBanner");
+      if (!b) {
+        b = document.createElement("div");
+        b.id = "errBanner";
+        b.style.cssText = "position:fixed;left:0;right:0;bottom:70px;z-index:99999;background:#fff3f3;color:#b00020;border-top:2px solid #b00020;padding:8px 10px;font:11px monospace;white-space:pre-wrap;max-height:35vh;overflow:auto";
+        document.body.appendChild(b);
+      }
+      b.textContent += msg + "\n";
+    } catch (x) {}
+  };
+  window.addEventListener("unhandledrejection", function (e) {
+    window.__showErr("PROMISE: " + (e.reason && (e.reason.stack || e.reason.message) || e.reason));
+  });
   window.addEventListener("error", function (e) {
+    window.__showErr("ERROR: " + (e.message || "Script error") + (e.filename ? " [" + e.filename.split("/").pop() + ":" + e.lineno + "]" : ""));
     var s = document.getElementById("splash");
     if (!s) return;
     var d = document.getElementById("dbgErr");
@@ -902,24 +918,3 @@
 
   /* ---------- Signup & Download task (screenshot + admin approval) ---------- */
   /*
-    BACKEND NOTE:
-    - Screenshot server par jana chahiye (TASK_PROOF_API) taake admin usay dekh sake,
-      e.g. server bot ke sendPhoto se admin group mein bheje ya admin panel mein dikhaye.
-    - Approve/reject sirf admin kare, aur server hi coins credit kare (sirf ek baar).
-    - Neeche setTaskProofStatus() abhi sirf test ke liye hai: console mein
-      setTaskProofStatus("approved") ya setTaskProofStatus("rejected").
-  */
-  function openTaskGuide() {
-    if (!currentUser) {
-      setMessage("taskMessage","Please open the app through Telegram first.");
-      return;
-    }
-    document.getElementById("guideModal").classList.remove("hidden");
-  }
-  function closeTaskGuide() {
-    document.getElementById("guideModal").classList.add("hidden");
-  }
-  function startDownload() {
-    closeTaskGuide();
-    if (!currentUser) {
-      s
