@@ -258,6 +258,24 @@
   <div class="spinner"></div>
   <b>Loading ClickNexa...</b>
 </div>
+<script>
+  window.addEventListener("error", function (e) {
+    var s = document.getElementById("splash");
+    if (!s) return;
+    var d = document.getElementById("dbgErr");
+    if (!d) {
+      d = document.createElement("pre");
+      d.id = "dbgErr";
+      d.style.cssText = "max-width:90%;white-space:pre-wrap;font-size:11px;color:#b00020;margin-top:14px";
+      s.appendChild(d);
+    }
+    d.textContent += (e.message || "Script error") + (e.filename ? " [" + e.filename.split("/").pop() + ":" + e.lineno + "]" : "") + "\n";
+  });
+  setTimeout(function () {
+    var s = document.getElementById("splash");
+    if (s && !document.getElementById("dbgErr")) s.classList.add("hidden");
+  }, 4000);
+</script>
 
 <div class="overlay hidden" id="gate">
   <div class="gate-box">
@@ -904,24 +922,4 @@
   function startDownload() {
     closeTaskGuide();
     if (!currentUser) {
-      setMessage("taskMessage","Please open the app through Telegram first.");
-      return;
-    }
-    if (tg?.openLink) tg.openLink(DOWNLOAD_URL);
-    else window.open(DOWNLOAD_URL, "_blank");
-    state.dlOpened = true;
-    saveState();
-    setMessage("taskMessage","After you sign up and exchange 60 coins, take a screenshot and upload it below.");
-  }
-
-  function onProofPick(input) {
-    const file = input.files && input.files[0];
-    if (!file) return;
-    if (!file.type.startsWith("image/")) {
-      setMessage("taskMessage","Please choose an image file.");
-      input.value = "";
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = function () {
-      const img = new Image();
+      s
